@@ -1,0 +1,6 @@
+{
+  "name": "Truk Simulator Exte Gank",
+  "description": "Simulator truk 3D Indonesia lengkap dengan garasi modifikasi, strobo, klakson telolet, trafik AI, dan arsip struktur APK V4.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

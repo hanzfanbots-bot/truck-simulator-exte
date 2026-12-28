@@ -1,0 +1,1606 @@
+================================================================
+TRUK SIMULATOR EXTE GANK — 1 FILE KODE BONGKARAN APK
+created by Fan projects
+================================================================
+
+Halo sayang, ini seluruh bongkaran APK versi kamu (V4)
+dijadikan SATU file teks, biar gampang dibaca di HP.
+
+JUJUR DULU YA:
+Game ini Unity IL2CPP. Code C# aslinya sudah dikompilasi jadi
+kode native di libil2cpp.so, jadi source C# asli TIDAK bisa
+dikembalikan persis. File ini ringkasan struktur bongkarannya:
+isi APK, nama class/method penting kendaraan/lobby/kamera/
+multiplayer, bagian yang bisa diedit, dan panduan tanda tangan
+ulang sesudah edit. Ini bukan source C# asli.
+
+ISI FILE INI:
+1. Ringkasan bongkaran
+2. Class/method penting: kendaraan, lobby, kamera, multiplayer
+3. Daftar class Java (dex)
+4. String Android Manifest V4
+5. Perbedaan V4 (versi Al) vs APK asli
+6. Daftar semua file di dalam APK V4
+7. Panduan edit + tanda tangan ulang (di akhir file)
+
+
+================================================================
+1. RINGKASAN BONGKARAN (README)
+================================================================
+# Bongkaran APK Versi Al — Truk Simulator Exte Gank V4
+
+Ini hasil bongkar APK versi kamu sendiri (V4), bukan APK Locos asli.
+APK tidak dijalankan, cuma dibaca isinya.
+
+## Isi APK V4
+- 852 file di dalam APK, ukuran 59 MB.
+- Engine Unity 2018.4 IL2CPP, native arm64-v8a saja.
+- Package com.Locos.MBS, minSdk 16, targetSdk 30.
+- 12 level (level0–level11), sharedassets0–11 (mesh, tekstur, audio, scene).
+- classes.dex: layer Java Android (Unity player, Google Play Games, ads, purchasing).
+- libil2cpp.so: code C# game yang sudah dikompilasi native.
+- global-metadata.dat: nama class/method/field C#.
+
+## Yang beda dari APK asli (rombakan kamu)
+52 file berubah + 5 split aset baru:
+- sharedassets1: mesh bus diganti truk packcntr kamu.
+- sharedassets0: logo jadi TRUK SIMULATOR EXTE GANK, lobby garasi diwarnai ulang.
+- globalgamemanagers + resources.arsc: nama game Truk Simulator Exte.
+- Semua icon/splash: gambar truk kamu.
+Detailnya di docs/perbedaan_v4_vs_asli.txt
+
+## Code-nya mana?
+Jujur sayang: game ini IL2CPP, code C# aslinya sudah jadi kode native
+di libil2cpp.so, jadi source C# asli TIDAK bisa dikembalikan persis.
+Yang bisa diekstrak: nama class/method penting (code/class_method_penting.md),
+daftar class Java (code/dex_classes_V4.txt), dan string manifest.
+Contoh class penting: LobbyManager, LobbyBusManager, LobbyCameraManager,
+LocosBusAI, CameraController, MoneyManager, RCC steering wheel, TrafficLamp,
+AISpawner, SpawnBus/SpawnCar, Google Play Games multiplayer.
+
+## Bagian yang bisa diedit
+- Icon/splash: res/mipmap-*/app_icon.png (contoh hasil ekstrak di extracted/icon/)
+- Mesh kendaraan + livery: sharedassets1
+- Logo + lobby: sharedassets0
+- Nama game: resources.arsc + globalgamemanagers
+- Level/scene: level0–level11 + sharedassets2–11
+Sesudah edit, APK harus di-zipalign + ditandatangani ulang (v1+v2+v3).
+
+## Isi ZIP ini
+- README.md — dokumen ini
+- code/ — class/method penting + daftar class Java
+- docs/ — string manifest V4 + perbedaan V4 vs asli
+- assets_list/ — daftar semua file di APK V4
+- extracted/icon/ — icon hasil ekstrak
+File biner besar (libil2cpp.so, sharedassets) tidak ikut ZIP ini,
+tetap ada di APK V4 kamu.
+
+================================================================
+2. CLASS / METHOD PENTING: KENDARAAN, LOBBY, KAMERA, MULTIPLAYER
+================================================================
+# Class/method penting dari metadata IL2CPP V4
+
+Nama-nama ini diekstrak dari global-metadata.dat (bukan source C# asli).
+
+## kendaraan (463)
+AITelolet, AIWheel, AIWheelDrive, ActionNotTakenFileUnavailableOrBusy, AllWheelDrive,
+ApplyBrakeTorque, ApplyEngineSound, ApplyRearSteering, ApplySteering, AttributeHelperEngine,
+AudioSourceBrake, AudioSourceBus_ReverseboolBlinkRunning, AudioSourceEngine,
+AudioSourceJalanRusakReEnableEngine, AutoWebProxyScriptEngine, BackwardSpeed, BrakeLight,
+BusElementAssistant, BusSimFreeGift, Busy, BuyEmptyFuel, BuyTelolet, CalculateFuel, CanTelolet,
+CheckBusSpeed, CheckBusSpeedAn, ChooseTelolet, CollidersChangingGearEngine_OffCrash,
+ConfigureVehicleSubsteps, CopyWheel, CreateWheelColliders, CurrentTargetSpeed, DOOR,
+DebugUnityEngineLoggerDebugLogHandlerAssertUnityEngine, DoorOpen,
+DropOffPassengerBus_DoorspeedDoorAI, EndEmptyFuel, Engine, EngineButton, ExecutionEngineException,
+ExtraRearWheelsCollider, ExtraRearWheelsTransform, F1Engine, ForwardSpeed,
+FrontLeftRCCWheelCollider, FrontLeftWheelCollider, FrontLeftWheelTransform,
+FrontRightRCCWheelCollider, FrontRightWheelCollider, FrontRightWheelTransform, FrontWheelDrive,
+Fuel, GetOffBus, GetOnBus, GetStartSpeedMultiplier, GetSteeringWheelInput, GetVehicle, HandBrake,
+HearTelolet, HideEmptyFuel, IncreaseTeloletScore, Internal_GetCursorFlashSpeed, IsTeloletUnlocked,
+KillOrStartEngine, LAST_FUEL, LAST_TELOLET, LobbyBusManager, LocosBusAI, MaxFuel, MoveBusPosition,
+OnBusDoorClose, OnBusDoorOpen, OnBusDrive, OnBusStop, OnDoorOpen, OnEmptyFuelEnd, OnEmptyFuelStart,
+OnEngineOff, OnFuelEmpty, OnFuelEmptyEventHandler, OnFuelEventHandler, OnTelolet,
+OnTeloletEventHandler, OnlineAndBusy, PopulateSpawnCarTeloletHornRecyclinginputBufferinputOffset,
+PopulateTelolet, PositionStartEngineDisableDashboardPress, RCCDoorCamera, RCCWheelCamera,
+RCC_AIBrakeZone, RCC_AIBrakeZonesContainer, RCC_UISteeringWheelController, RCC_WheelCollider,
+RearLeftWheelCollider, RearLeftWheelTransform, RearRightWheelCollider, RearRightWheelTransform,
+RearWheelDrive, RotationSpeeds, ScriptEngine, ScrollWheel, ScrollWheelMouse, SelectVehicle,
+SendEventframeworknameUnityversionadapterEngineInitializing, SetAirBrake, SetPlayerVehicle,
+SetStartSpeedMultiplier, SetTelolet, SetupWheelConfigs, ShowEmptyFuel, SitOnBus, SpawnBus, Speed,
+SpeedBelowThreshold, SpeedMultiplier, SpinSpeed, StartEmptyFuel, StartEngine, StartingEngine,
+SteeringWheel, SteeringWheelControlling, SteeringWheelEventsInit, SteeringWheelInit,
+StoppedRunningEngine, StrafeSpeed, TELOLET, TELOLET_1, TELOLET_2, Telolet, Telolet1On, Telolet2On,
+TeloletA, TeloletB, TeloletBonus, TeloletCount, TeloletGroup, TeloletHorn, TeloletPlay,
+TeloletReminder, ToggleBusDoor, ToggleDoor, ToggleDoorButton, ToogleDoorButton, TriggerCheckSpeed,
+TrySetBusy, UNLOCKED_TELOLET, UiBusy, UnityAdsEngineGetDebugMode, UnityAdsEngineGetPlacementState,
+UnityAdsEngineGetVersion, UnityAdsEngineInitialize, UnityAdsEngineIsInitialized,
+UnityAdsEngineIsReady, UnityAdsEngineIsSupported, UnityAdsEngineSetDebugMode,
+UnityAdsEngineSetDidErrorCallback, UnityAdsEngineSetDidFinishCallback,
+UnityAdsEngineSetDidStartCallback, UnityAdsEngineSetMetaData, UnityAdsEngineSetReadyCallback,
+UnityAdsEngineShow, UnityEngine, UnityEngineInternal, UnityEngineModuleAssembly,
+UnityEngineParamNameValue, UpdateDesiredTargetSpeed, UpdateUnlockedBusLabel,
+UpdateUnlockedTeloletLabel, Vehicle, VehiclesModule,
+WATER_EDGEBLEND_ONWATER_EDGEBLEND_OFFWaveSpeed_WaveScale_Wave, WCSpeed, Wheel, WheelAlign,
+WheelCamber, WheelCollider, WheelConfig, WheelDrive, WheelFrictionCurve, WheelHit, WheelType,
+_WaveScale4BusSetWaypoint, _brakeInput, _wheelCollider, _wheelTypeChoise,
+achievement_beginner_bus_driver, achievement_bus_enthusiast, achievement_bus_mania,
+achievement_experienced_bus_driver, achievement_serious_bus_driver, achievement_telolet_mania,
+add_OnBusDoorClose, add_OnBusDoorOpen, add_OnEmptyFuelEnd, add_OnEmptyFuelStart, add_OnFuelEmpty,
+add_OnTelolet, allWheelColliders, allWheelParticles,
+allowedEmpty_Fuellastdistancelastpassengerlastteloletlastposi, angularSpeed, applyCounterSteering,
+applyEngineTorqueToExtraRearWheelColliders, autoGenerateTargetSpeedsForChangingGear,
+bUseCalendarInfo, bUseOverrides, bUseResolver, bUseUserOverride, bUseUserOverrides, bUsedEncoder,
+bUserDelegateExecuted, biasedWheelTorque, brake, brakeBtn, brakeButton, brakeClip, brakeControl,
+brakeInput, brakeRayLength, brakeSound, brakeTorque, brakeZones, bus, buslivery, busy, changeSpeed,
+cloudRotationSpeed, cloudyTransitionSpeed, criticalSpeed, currentSpeed, cursorFlashSpeed, daySpeed,
+daySpeedMultiplier, defMaxSpeed, defaultWebUsername, doorAnim, doorBtnImg, doorButton, doorCam,
+doorClose, doorOpen, doorState, doorWaypoint, driverSteeringParameter, emptyFuelAdBtn, emptyFuelGo,
+emptyFuelPrice, emptyFuelPriceLabel, engine, engineBtn, engineClipIdle, engineClipOff, engineClipOn,
+engineInertia, engineRPM, engineRunning, engineSoundIdle, engineSoundOff, engineSoundOn,
+engineStartClip, engineStartSound, engineStarting, engineTorque, engineTorqueCurve,
+enterExitVehicleKB, extraWheel, foldWheelPhysics, frontWheels, fuel, fuelImg, fuelImg2, fuelInput,
+gearSpeed, get_Busy, get_DoorOpen, get_EngineButton, get_Fuel, get_MaxFuel, get_ScriptEngine,
+get_Telolet, get_TeloletA, get_TeloletB, get_TeloletBonus, get_TeloletCount, get_Vehicle,
+get__brakeInput, get_brakeClip, get_brakeTorque, get_cursorFlashSpeed, get_runEngineAtAwake,
+get_speedPoint, get_startSpeed, get_startSpeedMultiplier, get_wheelCollider, handbrakeButton,
+handbrakeInput, handbrakeKB, highspeedsteerAngle, highspeedsteerAngleAtspeed, iOSAndroidUnityEngine
+
+## lobby_menu (459)
+AddComponentMenu, AssetSelectAllInputField, AudioController_CurrentInspectorSelection, Buy,
+BuyEmptyFuel, BuyFBumper, BuyInventoryItem, BuyKlakson, BuyLivery, BuyMoney, BuyRBumper, BuySDD,
+BuyStrobo, BuyTelolet, BuyVelg, CharacterSelectionEvent, CheckMoney, ClearSelection,
+ClientCertificateSelectionCallback, CloudDetailMoneylivery, CombineSelectors, CommonStartMenu,
+ContextMenu, CreateAssetMenuAttribute, DeactivateMenu, DefaultSelectionCallback, DeleteSelection,
+Deselect, DeselectIfSelectionChanged, DrawWithTextSelection, EnoughMoney,
+EvaluateAndTransitionToSelectionState, ExpandSelectGraphicalLineEnd, ExpandSelectGraphicalLineStart,
+FileSystemEnumerableFactory, FileSystemEnumerableHelpers, FileSystemEnumerableIterator,
+FindSelectable, FindSelectableOnDown, FindSelectableOnLeft, FindSelectableOnRight,
+FindSelectableOnUp, ForceAutoSelect, GetMoney, GetSelectedString, GetSelection,
+GlobalProxySelection, HasButtonSelectedVariables, HashAlgorithmNameNullOrEmpty,
+HeaderTextSuccessBuyUnrecognized, HideMoney, IAndroidStoreSelection, IDeselectHandler,
+IES2Selectable, IOSelector, IOSelectorJob, ISelectHandler, ISurrogateSelector,
+IUpdateSelectedHandler, InSelected, InternalEvaluateAndTransitionToSelectionState,
+Internal_DrawWithTextSelection, Internal_DrawWithTextSelection_Injected, IsSelectionVisible,
+IsVariationSelectors, KeySelect, LaunchMediaSelect, LineSelectionEvent, LinkSelectionEvent,
+LobbyBusManager, LobbyBuyButton, LobbyCameraManager, LobbyManager, LocalCertSelectionCallback,
+MAX_MONEY, MB2_PackingAlgorithmEnum, MONEYSPENT, MONEY_KEY, Menu, Money, MoneyManager, MoneySpent,
+MonoLocalCertificateSelectionCallback, MouseDragSelectsWholeWords, NotEnoughMoney, OnBuy,
+OnBuySuccess, OnCharacterSelection, OnDeselect, OnDrawGizmosSelected, OnLineSelection,
+OnLinkSelection, OnSelect, OnSelectIndexChange, OnSelectItem, OnUpdateSelected, OnWordSelection,
+PAY_SELECTED_CHANNEL, PushOptions, QueueIOSelectorJob, RemotingSurrogateSelector, ReplaceSelection,
+SavedGameSelected, SegmenUVs, Select, SelectAll, SelectBehavior, SelectCharSet, SelectCity,
+SelectClientCertificate, SelectCurrentParagraph, SelectCurrentWord, SelectDown, SelectError,
+SelectGraphicalLineEnd, SelectGraphicalLineStart, SelectIDList, SelectIterator, SelectLeft,
+SelectMethod, SelectMode, SelectNone, SelectPageDown, SelectPageUp, SelectParagraphBackward,
+SelectParagraphForward, SelectProperty, SelectProxy, SelectRead, SelectRight, SelectSocialPlatform,
+SelectSteerMethod, SelectTextEnd, SelectTextStart, SelectToEndOfPreviousWord, SelectToPosition,
+SelectToStartOfNextWord, SelectUIStatus, SelectUp, SelectVehicle, SelectWordLeft, SelectWordRight,
+SelectWrite, Selectable, Selected, SelectedLogger, SelectedObjects, SelectedScrollbar,
+SelectionBaseAttribute, SelectionEvent, SelectionState, SendMoveEventToSelectedObject,
+SendOnCharacterSelection, SendOnEndTextSelection, SendOnLineSelection, SendOnLinkSelection,
+SendOnTextSelection, SendOnWordSelection, SendSubmitEventToSelectedObject,
+SendUpdateEventToSelectedObject, SetMainMenuStrings, SetSelectedGameObject, SetSelection, ShowMoney,
+ShowRtmpSelectOpponentsUI, ShowSelectOpponentsUI, ShowSelectSavedGameUI, ShowSelectSnapshotUI,
+ShowTbmpSelectOpponentsUI, SimpleActivatorMenu, StartMenu, StopCoroutineFromEnumeratorManaged,
+SurrogateSelector, TMP_SelectionCaret, TMP_TextSelector_A, TMP_TextSelector_B, TextSelectionEvent,
+ThumbSelectionRect, ToggleBottomMenu, ToggleRightMenu, TouchselectionSelection, UpdateBuyButton,
+UpdateMoney, UpdateSelected, UpdateSelectionState, UseMoney, WhereSelectArrayIterator,
+WhereSelectEnumerableIterator, WhereSelectListIterator, WordSelectionEvent, __selector,
+_currentInspectorSelection, _selected,
+aderboardUishowTbmpSelectOpponentsUishowRtmpSelectOpponentsUi, allSelectables, alreadySelecting,
+bottomMenusScreen, buttonSelected, buttonSelectionChanged, buyAction, buyButton, buyContentHolder,
+buyItemPrefab, buyItems, canGetSelection, canSetSelection, caretSelectPositionInternal,
+certSelectionCallback, currentSelectedGameObject, currentSelectionState, deselectHandler,
+doubleClickSelectsWord, drawSelectionAsComposition, eBuyType, elementSelector, fBumperBuyGO,
+firstSelectedCharacter, firstSelectedGameObject,
+funcfirstsecondselectorkeySelectorelementSelectorUnicodeUnico,
+get_ClientCertificateSelectionCallback, get_HasButtonSelectedVariables, get_Money, get_MoneySpent,
+get_Select, get_allSelectables, get_alreadySelecting, get_buttonSelected,
+get_buttonSelectionChanged, get_canGetSelection, get_canSetSelection,
+get_caretSelectPositionInternal, get_currentSelectedGameObject, get_currentSelectionState,
+get_deselectHandler, get_doubleClickSelectsWord, get_firstSelectedGameObject,
+get_hasButtonSelectedComponents, get_hasSelection, get_lastSelectedGameObject,
+get_onCharacterSelection, get_onDeselect, get_onEndTextSelection, get_onFocusSelectAll,
+get_onLineSelection, get_onLinkSelection, get_onSelect, get_onTextSelection, get_onWordSelection,
+get_selectHandler, get_selectIndex, get_selectOnDown, get_selectOnLeft, get_selectOnRight,
+get_selectOnUp, get_selected, get_selectedObject, get_selection, get_selectionAnchorPosition,
+get_selectionChanged, get_selectionColor, get_selectionFocusPosition,
+get_selectionStringAnchorPosition, get_selectionStringFocusPosition, get_shouldActivateOnSelect,
+get_stringSelectPositionInternal, get_tripleClickSelectsLine, get_updateSelectedHandler,
+graphicalSelectCursorPos, handleSelection, hasButtonSelectedComponents, hasSelection,
+howSelectOpponentsUi, isRepeaterrorpurchaseInfoShowSelectSnapshotUI, isSelected,
+kDefaultSelectedAnimName, keySelector, klaksonBuyGO, lastSelectedCharacter, lastSelectedGameObject,
+liveryBuyGO, liverymoneyspentmutenotificationpassengerplaytimesecondplayti, m_AddComponentMenu,
+m_CaretSelectPosition, m_CurrentSelected, m_CurrentSelectionState, m_DoubleClickSelectsWord,
+m_FirstSelected, m_IsCloudMoolahStoreSelected, m_IsGooglePlayStoreSelected,
+m_IsSamsungAppsStoreSelected, m_IsUnityChannelSelected, m_LastSelectedDropdownIndex,
+m_MouseDragSelectsWholeWords, m_OnCharacterSelection, m_OnDeselect, m_OnEndTextSelection,
+m_OnFocusSelectAll, m_OnLineSelection, m_OnLinkSelection, m_OnSelect
+
+## kamera (123)
+CallbackgetTurnBasedMultiplayerClientisCameraSupportedisMicSu, Camera, CameraCallback,
+CameraClearFlags, CameraController, CameraMode, CameraModes, CameraPlayable, CameraRefocus,
+CameraSpacePlane, CameraTarget, Cameras, ChangeCamera, ControlCamera, CreateReflectionCameraFor,
+DriftCamera, FindCamera, GetAllCameras, GetAllCamerasCount, GetAllCamerasImpl, InvertCamera,
+IsCameraSupported, IsMirrored, LobbyCameraManager, MainCamera, MinimapCamera, Mirror, MirrorOnce,
+NextCamera, OnCabinCamera, OnCameraChange, OnCameraPreRender, OnTopCamera, PivotBasedCameraRig,
+ProtectCameraFromWallClip, RCCDoorCamera, RCCHoodCamera, RCCTopCamera, RCCWheelCamera, RCC_Camera,
+RCC_CameraConfig, RCC_CameraOrbit, RCC_ChildFixedCamera, RCC_MainFixedCamera, RCC_Mirror,
+RenderHelpCameras, ResetCamera, ResetWorldToCameraMatrix, RoatateCamera, SaneCameraSettings,
+ScreenSpaceCamera, SetCamera, SetCameraSettings, SetStandardCameraParameter, UpdateCamera,
+UpdateCameraModes, UpdateCameraPosition, XCamera, XRCameraSubsystem, XRCameraSubsystemDescriptor,
+add_OnCabinCamera, add_OnTopCamera, allCamerasCount, camera, cameraAll, cameraMode,
+cameraSwitchCount, cameraToFollow, cameraTransform, cameras, carCamera, changeCameraKB,
+currentCamera, enterEventCamera, eventCamera, get_IsCameraSupported, get_allCamerasCount,
+get_enterEventCamera, get_eventCamera, get_pressEventCamera, get_worldCamera,
+get_worldToCameraMatrix, get_worldToCameraMatrix_Injected, isCameraSupported, mIsCameraSupported,
+m_Camera, m_CameraSubsystem, m_CameraTargetRot, m_Cameras, m_DriftCamera, m_EventCamera,
+m_HelperCameras, m_OrigCameraPos, m_OriginalCameraPosition, m_ReflectionCamera, m_ReflectionCameras,
+m_RefractionCameras, m_camera, m_cameraTransform, mainCamera, mirrorCrossings, mirrorHorz,
+mirrorVert, myCamera, origCameraPos, pressEventCamera, rccCamera, reflectCamera, reflectionCamera,
+refractionCamera, remove_OnCabinCamera, remove_OnTopCamera, set_worldCamera,
+set_worldToCameraMatrix, set_worldToCameraMatrix_Injected, sideMirror, skipRTCameras,
+testCamera_Click, updateCameraInFixedUpdate, updateCameraInLateUpdate, updateCameraInUpdate,
+worldCamera, worldToCameraMatrix
+
+## multiplayer_online (268)
+AdMobExtrasaddNetworkExtrasjava, AndroidRealTimeMultiplayerClient,
+AndroidTurnBasedMultiplayerClient, BlackBerryPlayer, BuildRoadNetwork, CFNetwork,
+CFNetworkCopyProxiesForAutoConfigurationScript,
+CFNetworkCopyProxiesForAutoConfigurationScriptSequential,
+CFNetworkCopyProxiesForAutoConfigurationScriptThread, CFNetworkCopyProxiesForURL,
+CFNetworkCopySystemProxySettings, CFNetworkExecuteProxyAutoConfigurationURL,
+CFNetworkkCFNetworkProxiesHTTPEnablekCFNetworkProxiesHTTPPort,
+CallbackgetAutoMatchCriteriagetIntmin_automatch_playersNon,
+CallbackgetTurnBasedMultiplayerClientisCameraSupportedisMicSu, ClosestPointOnLineMinMax,
+ConnectedToRoomgetPlayergetMatchIdgetDatacanRematchgetAvailab, CreatePlayerIdsToInvite,
+DoBuildRoadNetwork, ERRoadNetwork, ES2PlayerPrefsStream, ErrorNetworkNotConnected,
+FakeGooglePlayConfiguration, FakeGooglePlayStoreExtensions, FindAndTargetPlayer,
+FindNearestCharacterOnLine, FlashPlayer, GetNetworkParams, GetPlayerCar, GetPlayerInput,
+GetPlayerStats, GetRoomStatus, GooglePlay, GooglePlayAndroidJavaStore, GooglePlayGameServices,
+GooglePlayGames, GooglePlayPurchasingGraphCanvasInfoTextArial, GooglePlayStoreExtensions,
+HashMapputbuildExtrasaddNetworkExtrasBundlegetAdapterClassadd, IEditorPlayerConnection,
+IGooglePlayConfiguration, IGooglePlayStoreExtensions, IPhonePlayer, IPlayerEditorConnectionNative,
+IRealTimeMultiplayerClient, ITurnBasedMultiplayerClient, InitNetworkStream, InterNetwork,
+InterNetworkV6, InvalidRoom, IsConnectedToRoom, IsRoomConnected, LeaveRoom, LeftRoom, LinuxPlayer,
+MakeRoom, MaxAutomatchingPlayers, MetroPlayerARM, MetroPlayerX64, MetroPlayerX86,
+MinAutomatchingPlayers, Multiplayer, Network, NetworkCould, NetworkCredential, NetworkDesigners,
+NetworkDown, NetworkError, NetworkInformation, NetworkInformationException,
+NetworkInterfaceComponent, NetworkNo, NetworkNotConnected, NetworkReachability, NetworkReset,
+NetworkShortcuts, NetworkStream, NetworkUnreachable, Networking, NetworkisLoadedcom,
+NintendoNetworkAccount, OSXDashboardPlayer, OSXPlayer, OSXWebPlayer, OnLeftRoom, OnLineSelection,
+OnPlayerEnter, OnPlayerExit, OnRoomConnected, OnRoomSetupProgress, Online, OnlineAndAway,
+OnlineAndBusy, PLAYER_NAME, Player, PlayerCentered, PlayerCleanupCachedData, PlayerConnection,
+PlayerConnectionInternal, PlayerDetector, PlayerES2, PlayerEditorConnectionEvents, PlayerEmail,
+PlayerEmitCanvasGeometry, PlayerID, PlayerIdsToInvite, PlayerLoop, PlayerLoopSystem,
+PlayerLoopSystemInternal, PlayerName, PlayerPrefs, PlayerPrefsException, PlayerProcess, PlayerScore,
+PlayerSendFrameComplete, PlayerSendFramePostPresent, PlayerSendFrameStarted, PlayerStats,
+PlayerUpdateCanvases, PlayerUpdateTime, PollHtcsPlayerConnection, PollPlayerConnection,
+PreventStandingInLowHeadroom, RCCEnterExitPlayer, ReachableViaCarrierDataNetwork,
+ReachableViaLocalAreaNetwork, ReadCacheOrNetwork, ReadNetworkOnly, RealTimeMultiplayerListener,
+RestoreRoadNetwork, RoomConfigcom, RoomStatus, RoomStatusUpdateCallbackProxy,
+RoomStatusUpdateCallbackProxysetRoomStatusUpdateCallbackloadI, RoomUpdateCallbackProxy,
+RoomUpdateCallbackProxybuildersetVariantcreateAutoMatchCriter,
+SKErrorCloudServiceNetworkConnectionFailed, SamsungTVPlayer, SavePlayerName, SendOnLineSelection,
+SetNearPlayer, SetPlayerCar, SetPlayerVehicle, ShowWaitingRoomUI, SystemNetworkCredential,
+TizenPlayer, ToPlayer, UnityPlayer, UnityPlayercurrentActivitycom, UpdateNetworkManager,
+UsePlayerSettings, WP8Player, WSAPlayerARM, WSAPlayerX64, WSAPlayerX86, WaitingRoomUIStatus,
+WebGLPlayer, Win32NetworkInterface, WindowsPlayer, WindowsWebPlayer, _playerCar,
+addPlayersToInviteturnBasedMatchshowInboxUi, alphamapLayers,
+authenticatedloadMoreScoresloadPlayerCenteredScoresloadTopSco,
+authenticatedloadPlayerStatsincrementServer, bilitygetTotalSpendNext28DaysGetPlayerStats,
+blekCFNetworkProxiesProxyAutoConfigJavaScriptkCFNetworkProxie, centerOnLine, connectedToRoom,
+contextNetwork, downNetwork, etLeaderboardsClientgetPlayerStatsClientgetPlayersClientgetVi,
+fpsplayer, getPlayerStatsClient, getPlayersClient, get_IsConnectedToRoom, get_Player,
+get_PlayerEmail, get_PlayerName, get_PlayerScore, get__playerCar, get_alphamapLayers,
+get_isNetworkError, get_onLineSelection, googleplay, headersaddInvitedPlayersUnityChannelImpl,
+isNetworkError, isPlayerIn, kCFNetworkProxiesHTTPEnable, kCFNetworkProxiesHTTPPort,
+kCFNetworkProxiesHTTPProxy, kCFNetworkProxiesHTTPProxykCFNetworkProxiesProxyAutoConfigEna,
+kCFNetworkProxiesProxyAutoConfigEnable, kCFNetworkProxiesProxyAutoConfigJavaScript,
+kCFNetworkProxiesProxyAutoConfigURLString,
+layerIdsToInviteminAutomatchingPlayersmaxAutomatchingPlayerss, mIsConnectedToRoom,
+mMinPlayersToStart, mPlayer, mPlayerId, mPlayerScore, mRoom, mRoomConfig, m_AutoTargetPlayer,
+m_IsGooglePlayStoreSelected, m_OnLineSelection, m_PlayerEditorConnectionEvents, m_connectedPlayers,
+mehourplaytimeminuteplayername, multiplayer, nearPlayer, network, networkInterface, networkStream,
+nvitationsgetParticipantsleavegetRoomIdSending, onConnectedToRoom, onDisconnectedFromRoom,
+onJoinedRoom, onLeftRoom, onLineSelection, onPeerInvitedToRoom, onRoomAutoMatching, onRoomConnected,
+onRoomConnecting, onRoomCreated, player, playerCar, playerData, playerEmailLabel, playerExit,
+playerId, playerIdsObject, playerName, playerName2, playerPolice_PeluitTilangTimeSpan,
+playerPrefsPath, playerRigid, player_bumper_belakang, player_bumper_depan, player_buy_sdd,
+player_data, player_klakson, player_liveries, player_money, player_sessionidunity, player_strobe,
+player_telolet, player_upgrade_shd, player_velg, playername,
+playerprefsPlayerPrefsPlayerprefsresourcesResourcesfileFileme, playerserver_idcom,
+resloadPlayerrevealCannot, roadNetwork, roadNetworkY, room, roomId, roomShowWaitingRoomUI,
+sGooglePlaySamsungAppsXiaomiMiPay1, set_PlayerName, set_PlayerScore, set__playerCar,
+set_onLineSelection, showSelectSnapshotUishowWaitingRoomUIjava, splatmapLayer,
+splayNamehasPlayerInfogetPlayerRankgetRawPlayerScoregetPlayer,
+tPlayerIdgetRawScoregetScoreTaggetLeaderboardgetVariantsgetDi, taskGetPlayer
+
+## traffic_ai (1328)
+AICharacterControl, AIController, AIFF, AIManager, AIModule, AISpawner, AISpawner2, AITelolet,
+AIUpdate, AIUpdatePostScript, AIWheel, AIWheelDrive,
+AQCgkIqILg4bUNEAIQAgCgkIqILg4bUNEAIQBQStroboLivery, AccelerationAvailable,
+ActionNotTakenFileUnavailable, ActionNotTakenFileUnavailableOrBusy, AdFailedEventHandler,
+AdFailedToLoadEventArgs, AdMobNativeAdsContainer, AddCertificateToNativeChain,
+AddCertificatesToNativeChain, AddKerningPair, AddOnFailureListener, AddOnFailureListenerWithSignOut,
+AddRemoveDomain, AddTerrainInternal, AddressNotAvailable,
+AgeExpiresVersionDomainSecureDiscardPortCommentCommentURLHttp, AlivePragmaTrailerTransfer,
+AllowTrailingSign, AllowTrailingWhite, AlwaysFail, AlwaysFailed, Amazon_FAILED,
+AndroidReceivedNotificationMainThreadDispatcher, AngularAccelerationAvailable,
+AngularVelocityAvailable, AppDomain, AppDomainLevelActivator, AppDomainSetup,
+AppDomainUnloadCallback, AppDomainUnloadedException, AppDomains, AssignAIRemoval, AsyncWaitHandle,
+AuditFailure, Available, AvailableAutomatchSlots, AvailableRoad, AvailableSSL,
+AvailableTrackingData, AwaitOnCompleted, AwaitTaskContinuation, AwaitUnsafeOnCompleted,
+BILLING_RESPONSE_RESULT_BILLING_UNAVAILABLE, BILLING_RESPONSE_RESULT_ITEM_UNAVAILABLE,
+BILLING_RESPONSE_RESULT_SERVICE_UNAVAILABLE, BadHexDigitETW_GROUPUnknownEtwTraitTraitEvenThe,
+BasicConstraints, BasicConstraintsExtension, BinaryCrossAppDomainAssembly, BinaryCrossAppDomainMap,
+BinaryCrossAppDomainString, BuildCookieCollectionFromDomainMatches, BuildTailoringTables,
+ByteArrayContains, CDATAInvalid, CERT_NAME_EMAIL_TYPE, CERT_QUERY_CONTENT_CERT_PAIR, CFRetain,
+CLR_UNIQUE_CONTAINER, CacheIfAvailable, CalcSizeWithConstraints, CallbackNeedsCertificateChain,
+CamRigCamLookAtTargetCamPositionCamSidePositionCarFailed, CanRaiseEvents, CanRaiseEventsInternal,
+CannotUnloadAppDomainException, CertificateValidationFailed, CgkIqILg4bUNEAIQAQ, CgkIqILg4bUNEAIQAg,
+CgkIqILg4bUNEAIQAw, CgkIqILg4bUNEAIQBA, CgkIqILg4bUNEAIQBQ, CgkIqILg4bUNEAIQBg, CgkIqILg4bUNEAIQBw,
+CgkIqILg4bUNEAIQCA, CgkIqILg4bUNEAIQCQ, CgkIqILg4bUNEAIQCg, CgkIqILg4bUNEAIQCw, CgkIqILg4bUNEAIQDA,
+CgkIqILg4bUNEAIQDQ, CgkIqILg4bUNEAIQDg, CgkIqILg4bUNEAIQDw, Chain, ChainPolicy,
+ChainValidationHelper, Chair, ChairAvailable, CheckAgainstFirstSurroundingVec, CheckAvailability,
+CheckAvailableForRecycling, CheckCurrentDomain, CheckDomainSafetyObject, CloudDetail,
+CloudDetailMoneylivery, CodePageDataItem, CollectTerrains, CombinedMeshContains, CompareFlagPair,
+ConfigureAwait, ConfiguredTaskAwaitable, ConfiguredTaskAwaiter, ConnectFailure,
+ConnectedToRoomgetPlayergetMatchIdgetDatacanRematchgetAvailab, ConstrainedCopy,
+ConstrainedExecution, Constraint, ConstraintManagerUpdate, Constraints, ConstraintsUnknown,
+ContainedInAnotherAssembly, ContainedInManifestFile, Container, ContainerID, ContainerName,
+ContainerType, Contains, ContainsFaultList, ContainsGenericParameters, ContainsInCircumcircle,
+ContainsKey, ContainsMaterial, ContainsNonAsciiChars, ContainsValue, ControlAppDomain,
+ControlDomainPolicy, CookieContainer, CopyToPairs, CountTrailingZeros, CreateAndAddAsyncWaiter,
+CreateChainImpl, CreateClientChannelSinkChain, CreateEndPointDetails, CreateServerObjectSinkChain,
+CreateX509Chain, CrossAppDomain, CrossAppDomainArray, CrossAppDomainAssembly, CrossAppDomainChannel,
+CrossAppDomainData, CrossAppDomainMap, CrossAppDomainSink, CrossAppDomainString,
+CspKeyContainerInfo, CultureNameResourceSetPair, CurrentDomain, Daily, DataAvailable,
+DecimalTailSharpDigits, DecompressionFailure, DecrementFixupsRemaining, DecrementWaiters,
+DecryptionFailed_RESERVED, DefaultConstructorConstraint,
+DendaTilangBiayaTollCgkIqILg4bUNEAIQCgCgkIqILg4bUNEAIQCwCgkIq, DeserializeFailureReason,
+DeserializeInTheCurrentDomain, DetailPrototype, DoDomainUnload, Domain, DomainCharsTest, DomainID,
+DomainKey, DomainName, DomainNameHelper, DomainUnload, Drain, DropOffPassenger,
+DropOffPassengerBus_DoorspeedDoorAI, DtdSchemaInfo,
+EAIQCQFloatMultiplierDashboardUITogglePowerButtonImageObject, ERROR_ENCRYPTION_FAILED,
+ERROR_GEN_FAILURE, ERTerrain, ERTerrainChange, ERTerrainData, E_FAIL, EasyRoads3DTerrainIDv3, Email,
+EmailAddress, EndContainerGUIFromException, EndTrafficStuck, EndpointDetails, EnsureParseRemaining,
+EntireChain, EraInfo, EssentialCgkIqILg4bUNEAIQAwCgkIqILg4bUNEAIQBACgkIqILg4bUNEAIQ,
+EvenHexDigitstraitsIllegalValueDiagnostics, EventWaitHandle, Exclaim, ExecuteMainThreadJobs,
+ExpectationFailed, ExponentTailSharpDigits, ExtractNativeKeyAndChainFromManagedCertificate, Fai4,
+Fail, FailFast, Failed, FailedToLoadScriptObject, FailedToReceiveData, FailedToSendData,
+FailedonProductPurchaseDeferredonPromotionalPurchaseAttempted,
+FailureReasonDuplicateTransactionSetFeaturesNOGPGSproductJSON, FinalizerFailure, FindPairedButton,
+FinishTrafficLampTutorial, GenerateKeyPair, GetAI, GetAppDomainTarget, GetAvailableAssetNames,
+GetAwaiter, GetClientChannelSinkChain, GetClientContextSinkChain, GetCloudDetail,
+GetCodePageDataItem, GetConstraints, GetConstraintsCount, GetCustomAttributesDataInternal,
+GetDataItem, GetDetail, GetDetailDatabase, GetDetailLayer, GetDomainID,
+GetDropdownContainerGameObject, GetEmail, GetEraInfo, GetEventChain, GetGenericParameterConstraints,
+GetInvalidChainContextException, GetLastPurchaseFailureDescription, GetMainTexture,
+GetMarshalledDomainObjRef, GetMousePositionRelativeToMainDisplayResolution,
+GetPortraitAnchoredAdaptiveBannerAdSizeWithWidth, GetRaiseMethod, GetRaiseOffset,
+GetServerContextSinkChain, GetTailContraction, GetTailoringInfo, GetTaiwanCalendarDTFI, GetTerrain,
+GetTerrainDeformationByID, GetTerrainPos, GetTextContainerLocalCorners, GetTimeRemaining,
+GetUserEmail, GetWaitForSeconds, HandleAirborneMovement, HandleOnAdFailedToLoaded,
+HandleRewardBasedVideoFailedToLoad, HandshakeFailure, HasExcludedNameConstraint,
+HasNotDefinedNameConstraint, HasNotPermittedNameConstraint, HasNotSupportedNameConstraint,
+HasPathLengthConstraint, HasValidTerrains, HideAIRemoval, HopToThreadPoolAwaitable, HumanSpawnPoint,
+IABHELPER_SEND_INTENT_FAILED, IABHELPER_SUBSCRIPTIONS_NOT_AVAILABLE, IABHELPER_VERIFICATION_FAILED,
+IAppDomainSetup, IContainer, ID_MainTex, IEEERemainder,
+ILg4bUNEAIQDACgkIqILg4bUNEAIQBwCgkIqILg4bUNEAIQCACgkIqILg4bUN, IServiceContainer, IXmlSchemaInfo,
+IgnoreInvalidBasicConstraints, InEdgePairArray, InformationNotAvailable,
+InitializationFailureReason, InitializePair, InstanceContainer, InstancereaderwriterFailed,
+IntereriorChair, InternalArray__ICollection_Contains, InternalCodePageDataItem,
+InternalEncodingDataItem, InternalGetDomain, InternalKeyAvailable, InternalPopDomainRef,
+InternalPushDomainRefByID, InternalRepaintEditorWindow, InternalSetDomain, InternalSetDomainByID,
+InternalWait
+
+================================================================
+3. DAFTAR CLASS JAVA (DEX)
+================================================================
+Lcom/Locos/MBS/BuildConfig;
+Lcom/Locos/MBS/R$attr;
+Lcom/Locos/MBS/R$color;
+Lcom/Locos/MBS/R$dimen;
+Lcom/Locos/MBS/R$drawable;
+Lcom/Locos/MBS/R$id;
+Lcom/Locos/MBS/R$integer;
+Lcom/Locos/MBS/R$layout;
+Lcom/Locos/MBS/R$mipmap;
+Lcom/Locos/MBS/R$raw;
+Lcom/Locos/MBS/R$string;
+Lcom/Locos/MBS/R$style;
+Lcom/Locos/MBS/R$styleable;
+Lcom/Locos/MBS/R;
+Lcom/Locos/MBS/resources/R$raw;
+Lcom/Locos/MBS/resources/R;
+Lcom/android/vending/billing/R;
+Lcom/google/ads/AdRequest;
+Lcom/google/ads/AdSize;
+Lcom/google/ads/mediation/zza;
+Lcom/google/ads/mediation/zzb;
+Lcom/google/android/gms/ads/R;
+Lcom/google/android/gms/auth/R;
+Lcom/google/android/gms/base/R;
+Lcom/google/android/gms/gass/R;
+Lcom/google/games/bridge/R$id;
+Lcom/google/games/bridge/R;
+Lcom/google/games/bridge/Utils;
+Lcom/google/gson/Gson$1;
+Lcom/google/gson/Gson$2;
+Lcom/google/gson/Gson$3;
+Lcom/google/gson/Gson$4;
+Lcom/google/gson/Gson$5;
+Lcom/google/gson/Gson$6;
+Lcom/google/gson/Gson;
+Lcom/google/gson/GsonBuilder;
+Lcom/google/gson/JsonArray;
+Lcom/google/gson/JsonElement;
+Lcom/google/gson/JsonNull;
+Lcom/google/gson/JsonObject;
+Lcom/google/gson/JsonParser;
+Lcom/google/gson/JsonPrimitive;
+Lcom/google/gson/TypeAdapter$1;
+Lcom/google/gson/TypeAdapter;
+Lcom/google/gson/TypeAdapter<
+Lcom/google/unity/BuildConfig;
+Lcom/google/unity/R$attr;
+Lcom/google/unity/R$color;
+Lcom/google/unity/R$dimen;
+Lcom/google/unity/R$drawable;
+Lcom/google/unity/R$id;
+Lcom/google/unity/R$integer;
+Lcom/google/unity/R$layout;
+Lcom/google/unity/R$string;
+Lcom/google/unity/R$style;
+Lcom/google/unity/R$styleable;
+Lcom/google/unity/R;
+Lcom/google/unity/ads/Banner$1;
+Lcom/google/unity/ads/Banner$2;
+Lcom/google/unity/ads/Banner$3;
+Lcom/google/unity/ads/Banner$4;
+Lcom/google/unity/ads/Banner$5;
+Lcom/google/unity/ads/Banner$6;
+Lcom/google/unity/ads/Banner$7;
+Lcom/google/unity/ads/Banner$8;
+Lcom/google/unity/ads/Banner$9;
+Lcom/google/unity/ads/Banner;
+Lcom/google/unity/ads/R;
+Lcom/unity/purchasing/R;
+Lcom/unity3d/ads/BuildConfig;
+Lcom/unity3d/ads/R;
+Lcom/unity3d/ads/UnityAds$1;
+Lcom/unity3d/ads/UnityAds$2;
+Lcom/unity3d/ads/UnityAds;
+Lcom/unity3d/ads/api/AdUnit$1;
+Lcom/unity3d/ads/api/AdUnit$2;
+Lcom/unity3d/ads/api/AdUnit$3;
+Lcom/unity3d/ads/api/AdUnit$4;
+Lcom/unity3d/ads/api/AdUnit$5;
+Lcom/unity3d/ads/api/AdUnit;
+Lcom/unity3d/ads/api/Broadcast;
+Lcom/unity3d/ads/api/Cache$1;
+Lcom/unity3d/ads/api/Cache;
+Lcom/unity3d/ads/api/Intent;
+Lcom/unity3d/ads/api/Lifecycle;
+Lcom/unity3d/ads/api/Listener;
+Lcom/unity3d/ads/api/Placement;
+Lcom/unity3d/ads/api/Request$1;
+Lcom/unity3d/ads/api/Request$2;
+Lcom/unity3d/ads/api/Request$3;
+Lcom/unity3d/ads/api/Request;
+Lcom/unity3d/ads/api/Resolve$1;
+Lcom/unity3d/ads/api/Resolve;
+Lcom/unity3d/ads/api/Sdk;
+Lcom/unity3d/ads/api/Storage;
+Lcom/unity3d/ads/device/Device;
+Lcom/unity3d/ads/log/DeviceLog;
+Lcom/unity3d/player/a$1;
+Lcom/unity3d/player/a$2;
+Lcom/unity3d/player/a$3;
+Lcom/unity3d/player/a$4;
+Lcom/unity3d/player/a$5;
+Lcom/unity3d/player/a$a;
+Lcom/unity3d/player/a;
+Lcom/unity3d/player/b$a;
+Lcom/unity3d/player/b$b;
+Lcom/unity3d/player/b;
+Lcom/unity3d/player/c$1;
+Lcom/unity3d/player/c;
+Lcom/unity3d/player/d;
+Lcom/unity3d/player/e;
+Lcom/unity3d/player/f;
+Lcom/unity3d/player/g;
+Lcom/unity3d/player/h;
+Lcom/unity3d/player/i;
+Lcom/unity3d/player/j;
+Lcom/unity3d/player/k$1;
+Lcom/unity3d/player/k$2;
+Lcom/unity3d/player/k$3;
+Lcom/unity3d/player/k;
+Lcom/unity3d/player/l$1;
+Lcom/unity3d/player/l$a;
+Lcom/unity3d/player/l;
+Lcom/unity3d/player/m;
+Lcom/unity3d/player/n;
+Lcom/unity3d/player/o$a;
+Lcom/unity3d/player/o;
+Lcom/unity3d/player/p$a;
+Lcom/unity3d/player/p$b;
+Lcom/unity3d/player/p;
+Lcom/unity3d/player/q$1$1$1;
+Lcom/unity3d/player/q$1$1;
+Lcom/unity3d/player/q$1;
+Lcom/unity3d/player/q$2;
+Lcom/unity3d/player/q$3;
+Lcom/unity3d/player/q$4;
+Lcom/unity3d/player/q$a;
+Lcom/unity3d/player/q;
+Lorg/fmod/FMODAudioDevice;
+Lorg/fmod/a;
+Lorg/json/JSONArray;
+Lorg/json/JSONException;
+Lorg/json/JSONObject;
+Lorg/xmlpull/v1/XmlPullParser;
+
+================================================================
+4. STRING ANDROID MANIFEST V4
+================================================================
+theme
+label
+icon
+name
+permission
+enabled
+exported
+excludeFromRecents
+authorities
+initOrder
+launchMode
+screenOrientation
+configChanges
+value
+minSdkVersion
+versionCode
+versionName
+anyDensity
+targetSdkVersion
+allowBackup
+glEsVersion
+smallScreens
+normalScreens
+largeScreens
+required
+installLocation
+xlargeScreens
+hardwareAccelerated
+enableVrMode
+compileSdkVersion
+compileSdkVersionCodename
+appComponentFactory
+0.10.09
+1.0.3
+461108674856
+action
+activity
+android
+%android.hardware.sensor.accelerometer
+android.hardware.touchscreen
+'android.hardware.touchscreen.multitouch
+0android.hardware.touchscreen.multitouch.distinct
+$android.intent.action.BOOT_COMPLETED
+android.intent.action.MAIN
+ android.intent.category.LAUNCHER
+'android.permission.ACCESS_NETWORK_STATE
+android.permission.INTERNET
+android.permission.WAKE_LOCK
+$android.software.vr.high_performance
+android.software.vr.mode
+&androidx.core.app.CoreComponentFactory
+application
+&ca-app-pub-7121571113508833~2374147406
+category
+com.Locos.MBS
+#com.Locos.MBS.mobileadsinitprovider
+com.android.vending.BILLING
+)com.google.android.gms.ads.APPLICATION_ID
+%com.google.android.gms.ads.AdActivity
+0com.google.android.gms.ads.MobileAdsInitProvider
+=com.google.android.gms.auth.api.signin.RevocationBoundService
+Acom.google.android.gms.auth.api.signin.internal.SignInHubActivity
+Icom.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION
+3com.google.android.gms.common.api.GoogleApiActivity
+#com.google.android.gms.games.APP_ID
+)com.google.android.gms.games.unityVersion
+com.google.android.gms.version
+,com.google.games.bridge.NativeBridgeActivity
+#com.google.intent.category.DAYDREAM
+ com.google.vr.vrcore.ACTION_NONE
+Fcom.google.vr.vrcore/com.google.vr.vrcore.common.VrCoreListenerService
+7com.unity.androidnotifications.UnityNotificationManager
+Ecom.unity.androidnotifications.UnityNotificationRestartOnBootReceiver
+0com.unity.purchasing.googleplay.PurchaseActivity
+2com.unity.purchasing.googleplay.VRPurchaseActivity
+%com.unity3d.ads.adunit.AdUnitActivity
+-com.unity3d.ads.adunit.AdUnitSoftwareActivity
+0com.unity3d.ads.adunit.AdUnitTransparentActivity
+8com.unity3d.ads.adunit.AdUnitTransparentSoftwareActivity
+&com.unity3d.player.UnityPlayerActivity
+$f9f8e057-17c0-4b27-9d10-1be5ee4b66bb
+*http://schemas.android.com/apk/res/android
+intent-filter
+manifest
+meta-data
+<net.agasper.unitynotification.UnityNotificationActionHandler
+6net.agasper.unitynotification.UnityNotificationManager
+org.apache.http.legacy
+package
+platformBuildVersionCode
+platformBuildVersionName
+provider
+receiver
+service
+supports-screens
+unity.build-id
+unity.splash-enable
+unity.splash-mode
+!unityplayer.SkipPermissionsDialog
+unityplayer.UnityActivity
+uses-feature
+uses-library
+uses-permission
+uses-sdk
+"com.android.vending.derived.apk.id
+
+================================================================
+5. PERBEDAAN V4 (VERSI AL) VS APK ASLI
+================================================================
+Entri asli 847, V4 852
+
+Hanya di asli:
+META-INF/GOOGPLAY.RSA
+META-INF/GOOGPLAY.SF
+
+Hanya di V4:
+META-INF/EXTEGANK.RSA
+META-INF/EXTEGANK.SF
+assets/bin/Data/sharedassets1.assets.split33
+assets/bin/Data/sharedassets1.assets.split34
+assets/bin/Data/sharedassets1.assets.split35
+assets/bin/Data/sharedassets1.assets.split36
+assets/bin/Data/sharedassets1.assets.split37
+
+Berubah:
+META-INF/MANIFEST.MF 85048 -> 85471
+assets/bin/Data/globalgamemanagers 320136 -> 320136
+assets/bin/Data/sharedassets0.assets.split0 1048576 -> 1048576
+assets/bin/Data/sharedassets0.assets.split1 621944 -> 618264
+assets/bin/Data/sharedassets1.assets.split0 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split1 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split10 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split11 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split12 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split13 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split14 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split15 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split16 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split17 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split18 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split19 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split2 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split20 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split21 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split22 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split23 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split24 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split25 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split26 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split27 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split28 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split29 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split3 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split30 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split31 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split32 630628 -> 1048576
+assets/bin/Data/sharedassets1.assets.split4 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split5 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split6 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split7 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split8 1048576 -> 1048576
+assets/bin/Data/sharedassets1.assets.split9 1048576 -> 1048576
+res/drawable-nodpi-v4/ic_launcher.png 6120 -> 24754
+res/drawable/unity_static_splash.png 189 -> 24754
+res/mipmap-hdpi-v4/app_icon.png 11560 -> 5666
+res/mipmap-hdpi-v4/app_icon_round.png 11560 -> 5666
+res/mipmap-ldpi-v4/app_icon.png 3317 -> 2100
+res/mipmap-ldpi-v4/app_icon_round.png 3317 -> 2100
+res/mipmap-mdpi-v4/app_icon.png 5558 -> 3183
+res/mipmap-mdpi-v4/app_icon_round.png 5558 -> 3183
+res/mipmap-xhdpi-v4/app_icon.png 19380 -> 8943
+res/mipmap-xhdpi-v4/app_icon_round.png 19380 -> 8943
+res/mipmap-xxhdpi-v4/app_icon.png 40267 -> 16096
+res/mipmap-xxhdpi-v4/app_icon_round.png 40267 -> 16096
+res/mipmap-xxxhdpi-v4/app_icon.png 67472 -> 24754
+res/mipmap-xxxhdpi-v4/app_icon_round.png 67472 -> 24754
+resources.arsc 201720 -> 201720
+
+================================================================
+6. DAFTAR SEMUA FILE DI DALAM APK V4
+================================================================
+     11864  AndroidManifest.xml
+      1218  META-INF/EXTEGANK.RSA
+     85579  META-INF/EXTEGANK.SF
+     85471  META-INF/MANIFEST.MF
+         6  META-INF/androidx.arch.core_core-runtime.version
+         6  META-INF/androidx.asynclayoutinflater_asynclayoutinflater.version
+         6  META-INF/androidx.browser_browser.version
+         6  META-INF/androidx.coordinatorlayout_coordinatorlayout.version
+         6  META-INF/androidx.core_core.version
+         6  META-INF/androidx.cursoradapter_cursoradapter.version
+         6  META-INF/androidx.customview_customview.version
+         6  META-INF/androidx.documentfile_documentfile.version
+         6  META-INF/androidx.drawerlayout_drawerlayout.version
+         6  META-INF/androidx.fragment_fragment.version
+         6  META-INF/androidx.interpolator_interpolator.version
+         6  META-INF/androidx.legacy_legacy-support-core-ui.version
+         6  META-INF/androidx.legacy_legacy-support-core-utils.version
+         6  META-INF/androidx.lifecycle_lifecycle-livedata-core.version
+         6  META-INF/androidx.lifecycle_lifecycle-livedata.version
+         6  META-INF/androidx.lifecycle_lifecycle-runtime.version
+         6  META-INF/androidx.lifecycle_lifecycle-viewmodel.version
+         6  META-INF/androidx.loader_loader.version
+         6  META-INF/androidx.localbroadcastmanager_localbroadcastmanager.version
+         6  META-INF/androidx.print_print.version
+         6  META-INF/androidx.slidingpanelayout_slidingpanelayout.version
+         6  META-INF/androidx.swiperefreshlayout_swiperefreshlayout.version
+         6  META-INF/androidx.versionedparcelable_versionedparcelable.version
+         6  META-INF/androidx.viewpager_viewpager.version
+    528520  assets/bin/Data/00000000000000000000000000000000
+   1464920  assets/bin/Data/0000000000000000f000000000000000
+     28228  assets/bin/Data/00255404c1ef8e94eb1f25764c27f2ff
+     20012  assets/bin/Data/01157c893a47e4081906a434cc8a132f
+     36976  assets/bin/Data/0149e501940ab04419556c51d2c83ed7
+      8604  assets/bin/Data/01a668cc78047034a8a0c5ca2d24c6f7
+      4608  assets/bin/Data/01a84106b7d9bba42a8a22721e24c9ec
+      5348  assets/bin/Data/0336ea8c9d6d703468726afc740950fd
+      4992  assets/bin/Data/03874d248c7a6ea468808d18c6c0644b
+      8688  assets/bin/Data/03968bc31470f434f98547f848fd294a
+     49472  assets/bin/Data/046cb6bdab5f1e047bd76a2b5e8bfc92
+      4492  assets/bin/Data/047330f39d11745ad0004adb8d76c639
+     30380  assets/bin/Data/0499aedb441aea643b16eb4e2abf6c04
+     14120  assets/bin/Data/058891f84d2124137bbfe3418541e2b2
+     31304  assets/bin/Data/059598c82416ee24db00fbb96e12aeb7
+      4988  assets/bin/Data/05b38be50f36af94cbff56eaab898ee4
+     15140  assets/bin/Data/05e8f0d1ae25d2c448d22e3a7f48df33
+    178992  assets/bin/Data/065666db014aecd408337b7275c0a582
+      4684  assets/bin/Data/075a07f044733994ca33cc68adec6f7b
+    353756  assets/bin/Data/07debfe6f0f5394408f183debc8f6617
+      4228  assets/bin/Data/08659d2b39e6dff428925304fbcc2f3b
+      8128  assets/bin/Data/08d62b24bc53a6d41ad72341be21a812
+      4992  assets/bin/Data/08fbb09be5b151a4aba98cbf950d28df
+      9480  assets/bin/Data/0910238b32cea644eb95c0cf3f64518b
+    272072  assets/bin/Data/09641b029dfa78843902b548a9de7553
+     91608  assets/bin/Data/0c17dd53eacba2748b7d7e2f607a6fb0
+      4988  assets/bin/Data/0c191015ee246a140ae072aaad7da8ac
+      4736  assets/bin/Data/0ca44adc2f47b6443b42b6ee81cd12ed
+      5228  assets/bin/Data/0cae623c0743caf44b5bd4b7861bbb0c
+      5056  assets/bin/Data/0d733c521930d4346841624e0c429fa0
+    178976  assets/bin/Data/0f12cdaefbb6f50438b533b9e05de514
+      7516  assets/bin/Data/0f179c0f837b6de41a6563d4e0898474
+      4988  assets/bin/Data/0f66c9390af4ea644b949f2a7c2a5472
+      4512  assets/bin/Data/0f71a7ceb8cc7464294ce5808b7666e4
+      4212  assets/bin/Data/0f92bc0484bef4c26a86fdd4dd21c9d6
+      5664  assets/bin/Data/102e7c5c5e3b1f3468518cb166967d77
+      4588  assets/bin/Data/107a89f9ab3d16d4aae5a7a797850a15
+      4992  assets/bin/Data/109b490686309614c8659bf75cdcf84e
+      4216  assets/bin/Data/10bc24fec1898f442b8c4cd726234499
+     36640  assets/bin/Data/10bc24fec1898f442b8c4cd726234499.resource
+     39504  assets/bin/Data/113b47f65e2a5724cbbb8fc453d1e824
+     57324  assets/bin/Data/118276c3af037474e9e406a55f7267f4
+     64924  assets/bin/Data/1279b83ef14be5641a8cef206deb21cd
+     62016  assets/bin/Data/12a0811185126c744abfbd7f9edda4c4
+      5240  assets/bin/Data/12bace830c76c3f4ab2453ffdae4d400
+      4664  assets/bin/Data/12eadee922d7f3541b6958e3b07e87e4
+     77936  assets/bin/Data/1319d503c8090584284befad95a4aaed
+      5228  assets/bin/Data/13a02694815c2f24cadf4c044ce34f0e
+      4408  assets/bin/Data/13bb6d5d269f04ed29234ee46049d9cb
+      4216  assets/bin/Data/140e19e67be2d2141a357b87d13d2f73
+     44064  assets/bin/Data/140e19e67be2d2141a357b87d13d2f73.resource
+      4232  assets/bin/Data/144b9477c70e50d45aebaec90e9e9515
+      4992  assets/bin/Data/14a713d8cb2051e469e26f160bbfcfca
+      5008  assets/bin/Data/152b3de69192e804eb1a8e6ede235722
+      5228  assets/bin/Data/1590f5aa89ad835428d2fd349d8e17d4
+    152688  assets/bin/Data/15ed638dcb80a204880433d5c80fe2b0
+   1058324  assets/bin/Data/163292f6f226d954593d45b079f8aae0
+      4988  assets/bin/Data/1674cd3f07213144ca2b38550b982b6b
+     58660  assets/bin/Data/169bdf215d0b5f94ba31abac23d92585
+      4212  assets/bin/Data/17550b365ac51f2418915bf82b519630
+      7488  assets/bin/Data/17550b365ac51f2418915bf82b519630.resource
+     47908  assets/bin/Data/17821162c53ef584b8a155afb4faaeca
+      5004  assets/bin/Data/1886153ffb6603e429523abfab959fa6
+     71500  assets/bin/Data/19170e5131319244ca3db339cc46dc8c
+     19968  assets/bin/Data/19d4c8eda967b7547af76ca0165fc47e
+      4148  assets/bin/Data/1a1102fe4d42a4153a1fda3a75693abc
+     91336  assets/bin/Data/1a3b324829fee4741a27f0f444392a28
+   1402332  assets/bin/Data/1a8be0f554ae1b742867c8afa2b973d9
+      4248  assets/bin/Data/1a9a8eae38e80db4bbf0247bd6e2c21b
+     67128  assets/bin/Data/1b46e9e613d6ac042a2edae5ff500161
+     20720  assets/bin/Data/1be0ca002e5d0434aa03608f4bd7e5f3
+      4136  assets/bin/Data/1d81794eea45227458aa2965af4b201d
+      5092  assets/bin/Data/1f87f95e79e2c104f808bba536652594
+      4988  assets/bin/Data/1fceed7cc2754df45afae73a7ac044be
+     66892  assets/bin/Data/1fd17eebbf62ac748a744ba3294a4f94
+      4236  assets/bin/Data/1fd58c4a17091f1468b602e202ceb920
+     31656  assets/bin/Data/209b4186336af984c9b8b3e288b803ce
+      4904  assets/bin/Data/21db1914bf668cf429fe4c207c990af2
+     69628  assets/bin/Data/21dd1e3d2a49e494cb30d48d32ffe496
+      4228  assets/bin/Data/236e34e61d2f50a43909a95ddab45ea0
+      6952  assets/bin/Data/23740055e2b119e40a939138ab8070f8
+      4404  assets/bin/Data/2421a4955e71725448211e6bfbc7d7fb
+      5004  assets/bin/Data/24518808b20bdeb40ab96bc3c099f3e6
+      5224  assets/bin/Data/24838cad1162f174bb056435462469d8
+      5656  assets/bin/Data/250a1a103b3b4914c9707e6a423446d6
+      4236  assets/bin/Data/260f8a3c104a5e04d8f8bc0d61b51664
+      4208  assets/bin/Data/26333b4e134126a43ad37d6d41990cda
+      7936  assets/bin/Data/26333b4e134126a43ad37d6d41990cda.resource
+      4896  assets/bin/Data/269490de66e33a34dad45a50e3d4c168
+     78616  assets/bin/Data/27343e9078755c04a802be2e6df5be94
+      5756  assets/bin/Data/273ca6c80b4b5d746b5e548f532bffd8
+    359600  assets/bin/Data/28b41fef228d6814f90e541deaf9f262
+     30636  assets/bin/Data/29b05224fe34c2540963762e2be2a802
+      4140  assets/bin/Data/2b070e0871785414ead7826a19aa5790
+     47900  assets/bin/Data/2c29c08dd1c0b6749b7cd0fcff7a29fd
+     52316  assets/bin/Data/2c84f095b40acfb468b2d261178e0c25
+      4232  assets/bin/Data/2d0659d3484a845af8a34e00cb3791bd
+     47908  assets/bin/Data/2d7ee6740cc193f4abfda8ca80a2f837
+      4140  assets/bin/Data/2f0051c0816aede488419a92df674d2d
+     31676  assets/bin/Data/2f1726180a196304c9fb01d8b8d76c76
+     52652  assets/bin/Data/2fead2f7edda621448d71c45ae03956c
+      8048  assets/bin/Data/300abcd18ad44e94288e0bc6ec757852
+      4228  assets/bin/Data/302792d81499b8e4ea6954a6fc16cc72
+      4988  assets/bin/Data/30bf576f859918147be7d8b55157a751
+    179072  assets/bin/Data/30c12e681e10a24468f8dc43c24cb3f8
+      4408  assets/bin/Data/312ba5b9e90627940866e19549a788cf
+      4460  assets/bin/Data/3186f38ca67e7441e8299da2e169f9f9
+      4208  assets/bin/Data/31fd0a2629cb7834a960aaccdedfd920
+     25312  assets/bin/Data/31fd0a2629cb7834a960aaccdedfd920.resource
+      4920  assets/bin/Data/32e963efb91d19147842f8bd95d6ac56
+      4616  assets/bin/Data/32fb90a5d267dc549bd3dc97b9cb7f63
+      5664  assets/bin/Data/33db60c37b63f08448ded4b385e74e38
+      5900  assets/bin/Data/34aed1010b525bf4c9cfd7da35361a90
+      4624  assets/bin/Data/34f4010e48a058c45a0b50b525712979
+     20412  assets/bin/Data/35070fa1176f5ab4ca609231df3554f0
+     82944  assets/bin/Data/3518a6e3c4754ce4e813c86be371d148
+      4228  assets/bin/Data/3594fae55ef79104582855dc66444d28
+      4232  assets/bin/Data/35f5b4f0be033be4789d6b415495d8cd
+      4212  assets/bin/Data/370cb2e9c8bccfe48bdec70db08e4644
+      9664  assets/bin/Data/370cb2e9c8bccfe48bdec70db08e4644.resource
+      4984  assets/bin/Data/378e789e61e5da347939ad536168e7d6
+      5872  assets/bin/Data/38b508cc00d02b5498daba04af929ebf
+     76636  assets/bin/Data/3933e5f2f08a80449b599716679952b2
+     69688  assets/bin/Data/39b8f396df4002f45a012599a9c7b4b2
+    266916  assets/bin/Data/39c168b8f7d4a964f8bd4d4489e0d0ba
+     10688  assets/bin/Data/3a1c68c8292caf046bd21158886c5e40
+      4148  assets/bin/Data/3a4a95ff8fb2c06449c4df2239283ce9
+      4240  assets/bin/Data/3b64b2b8e78754a3fa6f52030b0a12c7
+    267000  assets/bin/Data/3c09b76a6327df74abf00287d72b9a0f
+     22872  assets/bin/Data/3c2ea7753c1425145a74d106ec1cd852
+     74596  assets/bin/Data/3c49455ff7757444fa4b466c3250f423
+      4236  assets/bin/Data/3c555588afad81d428ad1704d5d015a7
+     12048  assets/bin/Data/3c696ed2c46f7e4428d31d0bf5d0fd84
+      4988  assets/bin/Data/3cc41d57555fa3440a3968d0cdb1e10f
+     31752  assets/bin/Data/3de905f7da2cf62449d6898228480bb6
+     28260  assets/bin/Data/3e8f8e7cbfad7a54ca14bd49e9c29cef
+      9208  assets/bin/Data/3f70c05827b941145a2f709d3e949c8f
+      5500  assets/bin/Data/40a6595609baa534f85b2d2a0c8d4de5
+      4624  assets/bin/Data/41417c235b418574a9a1dc4f7842c466
+      4592  assets/bin/Data/4150d2961782a54479f49bbae7d66f15
+      4469  assets/bin/Data/421c74a07ea2170458bf3b3566d75960
+      5368  assets/bin/Data/42ab1ab32651fc74dad3e9cedf0b5270
+     71472  assets/bin/Data/4357df4738bc9c74bb3a5f7acc95ba5e
+      4112  assets/bin/Data/438defe6a2827704f90bdf852732bc11
+     68212  assets/bin/Data/43d66109dd08cb84280ad3f65b543418
+    178976  assets/bin/Data/43ea09f6b470cee498ebfaec3b01c639
+      4600  assets/bin/Data/442317cd787504b4d9e246b8db92ebbf
+      4992  assets/bin/Data/44b848e4b8c5bd94ea354e3b6c479d9e
+      5448  assets/bin/Data/44eaa9625c1a2884da5def66638f8473
+     35616  assets/bin/Data/4568f3dff4b35644db2529208b05c73e
+      4228  assets/bin/Data/457721ffb8c406d439987407c3c4d818
+      4212  assets/bin/Data/463e0e0c6cf511e43885c75a4639a677
+     18624  assets/bin/Data/463e0e0c6cf511e43885c75a4639a677.resource
+     36968  assets/bin/Data/4756ef5be19b0ea418cca1f64973a82e
+      5004  assets/bin/Data/4803d1c56283bdc418ace80650af5d9e
+      4408  assets/bin/Data/4871fccefae645947b9942d304fdcc28
+     21512  assets/bin/Data/49988189f6a02ab4ba61a878b0a453a7
+   1052940  assets/bin/Data/4a455e4a9e2fe4f1592bedcc3c6b1275
+     17008  assets/bin/Data/4a7755d6b5b67874f89c85f56f95fe97
+      4608  assets/bin/Data/4a902bc400f0ea849b43f1f27539e776
+      4212  assets/bin/Data/4abd67c7ac40ada409601bee936fab5f
+      7616  assets/bin/Data/4abd67c7ac40ada409601bee936fab5f.resource
+    168176  assets/bin/Data/4c3ed13a249987846b711f1aca0f7a6d
+     78964  assets/bin/Data/4c79b6d23fbf5c343b3eb21a67051c54
+     19668  assets/bin/Data/4c85abd0a4d974473b97e81d10a3a6bc
+      4988  assets/bin/Data/4d6faa7ad5b10ce489250354977dc549
+     80152  assets/bin/Data/4d80fc2bcb28b1840a47a1f8bf68266c
+      4228  assets/bin/Data/4e2962d9e175c5e4b8e3552028ff06f3
+      6512  assets/bin/Data/4ea5af7be5f4eca40867fe0cf19a3f8e
+      4212  assets/bin/Data/4ebe01570cad61a40be61693713688b4
+      3136  assets/bin/Data/4ebe01570cad61a40be61693713688b4.resource
+      5860  assets/bin/Data/4f9843c79516ed1468b9b5a4f32e67e3
+     13992  assets/bin/Data/4faa3fe9b76f741ef965d8843e903429
+      5736  assets/bin/Data/4fb51aa7001a2244395ddf6a15d37389
+     40940  assets/bin/Data/4fef78af0781b8b45ae110d7db04e5d3
+      4208  assets/bin/Data/504366e8a8a713b43b676259cd5a7b58
+      1184  assets/bin/Data/504366e8a8a713b43b676259cd5a7b58.resource
+      4140  assets/bin/Data/509c1bbe5810ac84ab6aa68f6523684d
+     31044  assets/bin/Data/51164f54aa5cd744998160acab5ccf24
+    178972  assets/bin/Data/516a9df318b6bec479790407ede1a8a9
+      4216  assets/bin/Data/51d3f215e07c15a41aab4038522df8d6
+      8064  assets/bin/Data/51d3f215e07c15a41aab4038522df8d6.resource
+     11408  assets/bin/Data/5274684d72605e34a8164305f4020b25
+      5040  assets/bin/Data/52b7d70b1de7c4ce09662b77c14d9fda
+    703292  assets/bin/Data/5319cd77dda20da4b9a584035ab97311
+      4992  assets/bin/Data/543e33c0e5fe8c6439ed75a64eabd37e
+     19136  assets/bin/Data/54afcecc83efc0a4e9b08cfc40e5c009
+      6276  assets/bin/Data/54d1085f9a2fdea4587fcfc7dddcd4bc
+    179004  assets/bin/Data/54e03e659ab274dd9b12c0538a9c4983
+      4988  assets/bin/Data/552f4b5928d0b574d8e1edf5974ba9a8
+      4236  assets/bin/Data/55e19257e99adea4380d1160ee92af9f
+      5000  assets/bin/Data/55eb086ae18c76e4bb6cc7106d0dd6e2
+      4208  assets/bin/Data/564c758eecd74e7409764690d6c0169d
+     25664  assets/bin/Data/564c758eecd74e7409764690d6c0169d.resource
+      4920  assets/bin/Data/577437d53f514944abc6f55dc2469ddc
+     51564  assets/bin/Data/57c23d496071fd544a00da38120baa39
+      4988  assets/bin/Data/57d7c450178dd5245b667c0df88cc840
+     46560  assets/bin/Data/59db07e3ab782474286320204a7808e2
+      4208  assets/bin/Data/59e038dfc28ad83419aff1c81f974134
+     20192  assets/bin/Data/59e038dfc28ad83419aff1c81f974134.resource
+     69744  assets/bin/Data/59e73003f413d9c43be9da5db7734e4c
+      5228  assets/bin/Data/5acc3b87e5c059d41aec638fde06467a
+    266356  assets/bin/Data/5b32c2d36abe44540bed74c1f787033b
+      4140  assets/bin/Data/5b4a944ccaff748c2b818ff3df605aee
+      4256  assets/bin/Data/5b6f0ceb30bc15345aaeebdf06ebdab0
+    353748  assets/bin/Data/5bba6b9da0e2b7242b15be4cb7caff72
+      4256  assets/bin/Data/5bee64c5c553b2848acb02e6499acf83
+     12840  assets/bin/Data/5bf9b42017c6747998e43553b5910158
+     53276  assets/bin/Data/5d759a7c5a238ad4293107051adf035a
+      5232  assets/bin/Data/5e11606abcefdca40b370201cfce86af
+     23004  assets/bin/Data/5e2b6de3cb5fd6a48ac8ba30c78a039d
+      4992  assets/bin/Data/5e5e3c9251cc99445ad1d6f3e11f8000
+     27256  assets/bin/Data/5f0500dab27e350418f352c793f5251f
+     66832  assets/bin/Data/616c2ee0915202047b67aa95e00844f2
+      4984  assets/bin/Data/624695727fcff7c4e8d374b8750f83bd
+    267036  assets/bin/Data/628cc69884b489440889479d274302c9
+      4592  assets/bin/Data/62f0b6a4ea5c54142b968f43aad7decb
+      5228  assets/bin/Data/6336c48c293a6b04dacde254223fff08
+      4600  assets/bin/Data/63f65be05789bc94496aa21e16a9be22
+      4944  assets/bin/Data/642a41c32e8e42441a333a1cc11d7876
+      4212  assets/bin/Data/64545518873b33e49b90fdf05c6ea7a6
+      1888  assets/bin/Data/64545518873b33e49b90fdf05c6ea7a6.resource
+      4136  assets/bin/Data/64ad35dfd5f45dd4c94b03236a5dd4b7
+      4600  assets/bin/Data/64d1c191574179f4aa0e4ee4ca26b634
+     25844  assets/bin/Data/65b215208c2f4dc43afcde6e3f1b37c4
+      4232  assets/bin/Data/66b92f2117b626442b626d4c55e766f3
+      4568  assets/bin/Data/6703c02148e0a7a4a9fcc36898402eab
+     10544  assets/bin/Data/67a5fc14aced55045a84e9bc1a26aefd
+     26232  assets/bin/Data/682186b09832644348f3f643a09520cc
+      9768  assets/bin/Data/68a6740533764ad49b3bee14442ca746
+      5228  assets/bin/Data/68dd74ad0b122df43a478b940758334d
+     20744  assets/bin/Data/6993f1ee3ff1a4a3a8fec59e7cc67bde
+      4316  assets/bin/Data/69ed5bac41eebaa4c97e9d2a4168c54f
+      4240  assets/bin/Data/6a3338396b2fada41a83d8a902a4c877
+     57184  assets/bin/Data/6a8a44ae4ece0b44db35d0d19a6cfff6
+     47924  assets/bin/Data/6ad95f937a73cbb4999d6b30110531ef
+      4988  assets/bin/Data/6bafc93af65cd1d4cb0d7167451b1ac8
+     13236  assets/bin/Data/6c6fafaf9fe95dc4dafc9998b9bb2637
+      4204  assets/bin/Data/6c7312d1af74e3f4599722894161fafc
+     54240  assets/bin/Data/6c7312d1af74e3f4599722894161fafc.resource
+     93532  assets/bin/Data/6d44635ced4eac94382ec2839bb52c78
+      4988  assets/bin/Data/6d665432fd3b6b44db75b2bff17df840
+      4232  assets/bin/Data/6df83606ee896204ea5f2925b610f5fb
+     18328  assets/bin/Data/6e53317aaeff7f34598d33dcb8efcd58
+    353752  assets/bin/Data/6ec706981a919c3489f0b061a40054e2
+      4988  assets/bin/Data/6f39c8ee9548a5845829ec3fb39d844d
+      8312  assets/bin/Data/6f5e9497d22a7a84193ec825e2eb41ac
+      4276  assets/bin/Data/6f6441c633cbade48892fdecf1406753
+      5228  assets/bin/Data/7058f96e673602c45bd2cbd548d745ac
+     12524  assets/bin/Data/70a926b7ff1e6472eafc44d0b80d4761
+      4224  assets/bin/Data/70bb2554061369d448f54fcec0669cd5
+     40832  assets/bin/Data/70fc34420ff6bb9418cabc1dc5b878fb
+   1065112  assets/bin/Data/715b80e429c437e40867928a4e1fc975
+      4232  assets/bin/Data/717ced331304e2f4691bac3d9ba72fea
+      4228  assets/bin/Data/71f5417dc13c2e345807f4cc1cd58353
+      4212  assets/bin/Data/71ff8bdc7e353a94bbca9d2895d085a0
+      6016  assets/bin/Data/71ff8bdc7e353a94bbca9d2895d085a0.resource
+      4988  assets/bin/Data/72cf315f23ce0d84ca0f1ee37078b5af
+     79440  assets/bin/Data/732e7ae1d89f87d4ba408fe9bccac643
+      4232  assets/bin/Data/74162facdc0f2ce4192c7f841b587ec1
+     75472  assets/bin/Data/74d0b12923d33394cbbf35f8f3796ac9
+    178988  assets/bin/Data/74d8c208a0193e14ca6916bea88a2c52
+      5788  assets/bin/Data/74e06d99c1657fc4abd33f20685ea9ff
+    528496  assets/bin/Data/75ac79ad734d8de40a0009b9317eb519
+    267416  assets/bin/Data/75c3c6c50f2e4cd4b8bb697bad33fa79
+      6952  assets/bin/Data/76b24fa8a46a2c14f9a7df1e975dc4b9
+     89514  assets/bin/Data/785355b5b16010247bb360cd2c286bd8
+      4984  assets/bin/Data/793254ee22f998c4895a189c6bf10509
+      4608  assets/bin/Data/7b01fe94b84d1934684ce0f07aa9c874
+      4212  assets/bin/Data/7b144cd82aa04ff4caaa799c8e189162
+      6848  assets/bin/Data/7b144cd82aa04ff4caaa799c8e189162.resource
+     79236  assets/bin/Data/7b2602a9102de5e4f9b6c85e4fa45a93
+      4988  assets/bin/Data/7c9b9ea2c0823904d8f2a98ef23a817a
+      5936  assets/bin/Data/7dd7006c58d8a3148a73aa211d8c13d0
+      5036  assets/bin/Data/7e3abc844524e2f41a3121acc8747ac1
+      4928  assets/bin/Data/7e89db381e56bcc49a338c5da80f2a87
+     36968  assets/bin/Data/7e9e6a83e36e4b142bd56f8fecd2bbae
+      4208  assets/bin/Data/7f48c51367eb26f4bb55673f28ae5404
+    889472  assets/bin/Data/7f48c51367eb26f4bb55673f28ae5404.resource
+     73616  assets/bin/Data/7f4a11da2ba3c4f42a14f197a644f341
+      4288  assets/bin/Data/7f7b6e33e52b82e43a57b7cc85ed5cf9
+      5228  assets/bin/Data/8038846fca98fa647b8ba970c9aa3538
+      4528  assets/bin/Data/803e035723d7d6d4e8a4c3bde0b5ffbb
+   1057700  assets/bin/Data/808aa8f1ab804104aa7d0c337a6c1481
+      9016  assets/bin/Data/8216542d7b4613d4d9c6c1b0ae6e1993
+      4212  assets/bin/Data/823e15bf810982849a39b4368dfdaf27
+      4896  assets/bin/Data/823e15bf810982849a39b4368dfdaf27.resource
+      4212  assets/bin/Data/82521b2be357b5447b3544cb5a329c48
+     18976  assets/bin/Data/82521b2be357b5447b3544cb5a329c48.resource
+     68048  assets/bin/Data/82839edf669a3364e8a19211491d2b89
+      4512  assets/bin/Data/82d1055f236419543a306cf502974500
+      4212  assets/bin/Data/82f3ac1f97a9a384db5bcb1fd1966b16
+      7808  assets/bin/Data/82f3ac1f97a9a384db5bcb1fd1966b16.resource
+      4228  assets/bin/Data/833ab6c156a752045b2b023689aa3056
+      4988  assets/bin/Data/837786990b97f8b4d8e2faeb0881b104
+      5648  assets/bin/Data/83a1b0fe6c3dbac44b66f09c82e1d509
+      9652  assets/bin/Data/83cdfb7fe5ad8ac4dbd4f53ce25dd382
+     69368  assets/bin/Data/84816b14d45c837478045446d856bcfc
+      4988  assets/bin/Data/857bd240175806647b328519ccf639a0
+      5972  assets/bin/Data/8583bfb2058e94a48801d7212430d8d1
+     27720  assets/bin/Data/863b5201aede3aa438ac7d962625d663
+      6052  assets/bin/Data/86c3555c5c0ee774eae4ab41750f36b3
+     50656  assets/bin/Data/8741d9e38fd2fb1489d42af3bc949b97
+     47904  assets/bin/Data/87883c4c56e17594f9cf4112f709994b
+    267088  assets/bin/Data/878d051cee69a3842aec44f08f167bbc
+      7536  assets/bin/Data/881f73f964cf5104abc91a5f657615a8
+    353752  assets/bin/Data/883d2ef7412485a4890a75767f9f003b
+    267496  assets/bin/Data/884b50532e2c6f64d9b2a8c11dc7494d
+      4988  assets/bin/Data/886cf16b08039e340b49a1a87a96d4ff
+    178984  assets/bin/Data/89e1b1c005d29cf4598ea861deb35a80
+     39492  assets/bin/Data/89ffc2a7c368326419fd81b13ec0bd06
+      6780  assets/bin/Data/8a97bc29b8fff5d47b17af664a56b843
+     56340  assets/bin/Data/8b0f83202499ce14c9d25fe07dc6ca9a
+      4308  assets/bin/Data/8bd9c97b6483d60459223a7ec178341e
+      4992  assets/bin/Data/8cc45b1155069a047bb69b1dc23ed5d4
+      4232  assets/bin/Data/8d24c6a71b3014a4ea553f2b9ec892c6
+      4212  assets/bin/Data/8d3ddfbc69660b342b48f88b496dedee
+     22976  assets/bin/Data/8d3ddfbc69660b342b48f88b496dedee.resource
+      4240  assets/bin/Data/8d713940fcbede142ae4a33ea0062b33
+      5228  assets/bin/Data/8e151599e76382a4e8e3f9536649975f
+     70828  assets/bin/Data/8e6b9842dbb1a5a4887378afab854e63
+      4972  assets/bin/Data/8e86ff30d1da80b44a95d7264bc409f8
+     70448  assets/bin/Data/8f20149bbc2e93343a4b00e71b3ebfd1
+      8696  assets/bin/Data/8ff439c8076282a43b2a15efee7eac78
+    703276  assets/bin/Data/91f8d73a3f33ceb478d1d917161d8315
+      4320  assets/bin/Data/92c6a3a4ec722c34d9176c4359b4b988
+      4212  assets/bin/Data/93b064b6b2aa646da883318d22836a52
+      8108  assets/bin/Data/93b5388fc61adc24b9d664e3be014505
+      4456  assets/bin/Data/9485b0c79d11e2e4d0007da98d76c639
+     19968  assets/bin/Data/94c8d897a3c0cb34ba3314929c8ddd00
+      4988  assets/bin/Data/9529bbd679c6df546aa1a20365c87ace
+     22328  assets/bin/Data/96e752b55a4400a4db9d3d7eea66bf5e
+      4120  assets/bin/Data/989563da974ee44058a40f7a3b08e7e9
+      4996  assets/bin/Data/996c4a48d6a6288439a476f25195516f
+     30760  assets/bin/Data/99838649f0ab7bc47a576f71e787032a
+     12360  assets/bin/Data/99888445deb6bd74590df0a3c8bf08c5
+     47984  assets/bin/Data/99ccbc2b9038a9843a15886a44ca70b1
+      4408  assets/bin/Data/99ea3c7915e5f4dec83fb17e36b19a34
+     79848  assets/bin/Data/99f62de5feda2ba4b8e71c0f6570759e
+     24800  assets/bin/Data/9a28911c71f55cd4e90eecab7c28370b
+      5712  assets/bin/Data/9a952e2781ef26940ae089f1053ef4ef
+      8144  assets/bin/Data/9abbee131bee6b04a94468197aa29346
+      6856  assets/bin/Data/9bd4832221c43b643b64f3bd504fd43b
+      4212  assets/bin/Data/9cffa87722b739342ab15969766b1005
+     66944  assets/bin/Data/9cffa87722b739342ab15969766b1005.resource
+      5336  assets/bin/Data/9d0750ca5d46cf842bdb515e1faf13bb
+      9260  assets/bin/Data/9dccc8e8f0da4494991c26ef59019551
+      4988  assets/bin/Data/9de92e28d369fe0439de676b7abe579b
+     13640  assets/bin/Data/9ecb3fe313cb5f7478141eba4a2d54ed
+      4280  assets/bin/Data/9f3080141f1f64197825663e067f94f8
+     20020  assets/bin/Data/9fcafe002735941b7a1ca45d094b3f3f
+   5756976  assets/bin/Data/Managed/Metadata/global-metadata.dat
+    337563  assets/bin/Data/Managed/Resources/mscorlib.dll-resources.dat
+      1605  assets/bin/Data/Managed/etc/mono/2.0/Browsers/Compat.browser
+     60575  assets/bin/Data/Managed/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx
+     29116  assets/bin/Data/Managed/etc/mono/2.0/machine.config
+      2622  assets/bin/Data/Managed/etc/mono/2.0/settings.map
+     11686  assets/bin/Data/Managed/etc/mono/2.0/web.config
+      1605  assets/bin/Data/Managed/etc/mono/4.0/Browsers/Compat.browser
+     60575  assets/bin/Data/Managed/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx
+     33648  assets/bin/Data/Managed/etc/mono/4.0/machine.config
+      2622  assets/bin/Data/Managed/etc/mono/4.0/settings.map
+     18848  assets/bin/Data/Managed/etc/mono/4.0/web.config
+      1605  assets/bin/Data/Managed/etc/mono/4.5/Browsers/Compat.browser
+     60575  assets/bin/Data/Managed/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx
+     34106  assets/bin/Data/Managed/etc/mono/4.5/machine.config
+      2622  assets/bin/Data/Managed/etc/mono/4.5/settings.map
+     18857  assets/bin/Data/Managed/etc/mono/4.5/web.config
+    311984  assets/bin/Data/Managed/etc/mono/browscap.ini
+      3288  assets/bin/Data/Managed/etc/mono/config
+     25817  assets/bin/Data/Managed/etc/mono/mconfig/config.xml
+         3  assets/bin/Data/Managed/etc/mono/registry/last-btime
+    445696  assets/bin/Data/Resources/unity_builtin_extra
+    703276  assets/bin/Data/a00a1d22e3732074c8778778f175de2c
+      4988  assets/bin/Data/a0591090e5f02a741b043e4ce5036e38
+      4988  assets/bin/Data/a0980d79e049840499ab1622eff88be1
+      4232  assets/bin/Data/a0a7b92b61d175c46a9ccfb4cdf0056f
+      4472  assets/bin/Data/a107dc7aa77e84f4d8cf9888def4fe64
+      4232  assets/bin/Data/a187246822bbb47529482707f3e0eff8
+      4992  assets/bin/Data/a23fdcdd49a84ee468cfd8d09d135601
+      4676  assets/bin/Data/a28e2d33ee4eec642be5568debd291ab
+      4236  assets/bin/Data/a303be852f4e00a45834595c3ecc01ad
+    353748  assets/bin/Data/a3783a9c31a00c74bafa3bd9e8223852
+     18900  assets/bin/Data/a484d7e7dbd045741976df14c691adff
+      4312  assets/bin/Data/a4ca209867f05624d9495dcec7718687
+     47916  assets/bin/Data/a53cf5449d11a15d1100a04b44295342
+      9780  assets/bin/Data/a5d5609a32947aa49b139530c6b3fba9
+      5028  assets/bin/Data/a5f9304e099e92e4fadff8693c0e5b1a
+      4992  assets/bin/Data/a5fa6dd857188cf43b8f39d3fb98e6c2
+      4228  assets/bin/Data/a60ebed664270c6448f56932f17da7c8
+     30764  assets/bin/Data/a6478d651a741e44e93c8394cd8e3fb1
+     47904  assets/bin/Data/a7267f0ebd6832649aa0d986e8736579
+      6052  assets/bin/Data/a734eccac0ad8bc49950dd4fbee58611
+      4628  assets/bin/Data/a7e7b1406cded0e4cb52224eb5dc2d80
+      5040  assets/bin/Data/a8367f504c54cf340beaabcd4e5195d4
+      4212  assets/bin/Data/a871290734dd92e49b5a4f0dfbd88fff
+     22016  assets/bin/Data/a871290734dd92e49b5a4f0dfbd88fff.resource
+      4212  assets/bin/Data/a8cfbfa0153a85c4da8402ee5479a3de
+      2560  assets/bin/Data/a8cfbfa0153a85c4da8402ee5479a3de.resource
+      5340  assets/bin/Data/a9353f66b19604b468165f9e4e9ac19e
+      4232  assets/bin/Data/a947e187e15478142bcf1e9fd994067f
+    353772  assets/bin/Data/aa3af5cf5ae224748a28acbec00b0e35
+      4116  assets/bin/Data/aa7a56a21b351e442b1d12a068d41688
+     31828  assets/bin/Data/aa99e2ba7399fc04e8ccc5c8f3385355
+     67824  assets/bin/Data/aac45ff2935a76247bd2960bc9917d69
+      4212  assets/bin/Data/abe24e1d59cd24e48ab2b17acb6b57ff
+      8448  assets/bin/Data/abe24e1d59cd24e48ab2b17acb6b57ff.resource
+    178980  assets/bin/Data/ac5a0a5373b36e049bb7f98f88dbc244
+    272792  assets/bin/Data/aca691deccb9cfa4a98b78118ed69225
+      4248  assets/bin/Data/adc944e9dc23e0e4eb2afafd0fb54df3
+      4504  assets/bin/Data/af242f0c9465fc1439feb9716a395a5f
+      4992  assets/bin/Data/af2bc17836473ef429f03c64ad9d22b8
+      4216  assets/bin/Data/af63e188bf4d51d458ed8680ad764a3b
+      7584  assets/bin/Data/af63e188bf4d51d458ed8680ad764a3b.resource
+    138548  assets/bin/Data/afa228d0e2f60144fb20d9544c5ae54b
+     14544  assets/bin/Data/afc255f7c2be52e41973a3d10a2e632d
+    266996  assets/bin/Data/aff4127306388e74c9a2c9259e44afc4
+      4984  assets/bin/Data/b049c6c1c28970f45baa87ea59351444
+      4992  assets/bin/Data/b0b9bbb45b92784478c59fc5550e6770
+    267492  assets/bin/Data/b0c6a6d53beedd541a008c1870b9fe4c
+      4992  assets/bin/Data/b1936bdce3fb36146a4cbadf1a11610b
+    179000  assets/bin/Data/b28094e0ce09d244290a11849c8d1175
+      6488  assets/bin/Data/b2f9adc22d0fa0647880b18b89bf0872
+     39560  assets/bin/Data/b3c418a764702314e94a669d87fad6a6
+    353756  assets/bin/Data/b5105859fa33d8947834c83c8fd8c98b
+     69688  assets/bin/Data/b5e1438d68230d34581b4b3f76ae8372
+      4208  assets/bin/Data/b681aa3d75dcfb641bedad8208bc030e
+     43424  assets/bin/Data/b681aa3d75dcfb641bedad8208bc030e.resource
+     41924  assets/bin/Data/b6ce82e7000874c2b92e548ebac7526f
+     20488  assets/bin/Data/b6fecef6c92b67147b638a07ef91195b
+     18564  assets/bin/Data/b82146df20c04ce4ab6fd0e4deb53a03
+      8544  assets/bin/Data/b825425912f63934297924664227b894
+      5000  assets/bin/Data/b8f2708bdf418e546a979eb89848c833
+      4361  assets/bin/Data/b99b4122b3559ad4f9d8a941b3de5326
+      4232  assets/bin/Data/b9d5181ce4fa48345b05ec3649be2c30
+      4728  assets/bin/Data/ba0276874edad7d4093bb5361d3daecc
+      4128  assets/bin/Data/ba09b3481a393c14cbc52cf5a05e8788
+    135276  assets/bin/Data/ba7da2dfdca9b8144a40f0c1703b81f1
+     69784  assets/bin/Data/ba942ddeaefe79a4db66b96b6c6a649d
+      4232  assets/bin/Data/baf4b43faffdee6499de777c83e9e5db
+      4988  assets/bin/Data/bbff213af5a29aa4cbe9d59ffc42382b
+      4120  assets/bin/Data/bc2d34f37efcbdf429ed46cb34aa2ad5
+      4228  assets/bin/Data/bcd4f45a5d5507440af1b82e9257cdcf
+     47908  assets/bin/Data/be4e4c4c102698e4e9c632fe2218de46
+      4848  assets/bin/Data/bf1fbf8d57568f14b82c92e43ee20d87
+     34920  assets/bin/Data/bf830143bc455384683f9d57e007e1a8
+       209  assets/bin/Data/boot.config
+      8632  assets/bin/Data/c0ace1ca4bc0718448acf798c93d52d9
+      4600  assets/bin/Data/c16c7d5445ae69e4698869a2b19465bc
+      4992  assets/bin/Data/c1d447722c8a6ea44a86cbb765bf912e
+      5712  assets/bin/Data/c26f698d4eee19e4a8b8f42cd299bab5
+      4988  assets/bin/Data/c290f51d3dabbab45a1006065b1d9ae5
+     21224  assets/bin/Data/c29c4b7c8addf674488eb9dc461bf441
+     91612  assets/bin/Data/c3002e402ac257d4eae6a222f0e4b536
+     91608  assets/bin/Data/c30270e41dccf9441ab56d94261bdcfa
+      4408  assets/bin/Data/c31993688b764bd4b9c2d91ac05685cd
+     66528  assets/bin/Data/c437c30894c4cb047a52ddcbaf4fd1c7
+    353752  assets/bin/Data/c441a55380c6f834db95cc8fcf3b8eda
+    178996  assets/bin/Data/c4bc90cc8d317aa45b330f25f4315db7
+     18156  assets/bin/Data/c4c349cdb20264006ad583682d2698a8
+     73256  assets/bin/Data/c4de08d3d48ec5643bb504da6dff2819
+      5536  assets/bin/Data/c4fd2a959a50b584b92dedfefec1ffda
+      4284  assets/bin/Data/c50d77affeb31e14c9c062c282f13fc8
+      4236  assets/bin/Data/c6a03ff679a561c46a80405576b314c7
+     67152  assets/bin/Data/c7c29791e7bc9014c9016390414f2c50
+      6704  assets/bin/Data/c8164fb17bf53e945a2b41abaf569f2f
+     21256  assets/bin/Data/c8899dbca11235341bce7a60acd49f26
+      4776  assets/bin/Data/c8c80c5b03f5c7e40b07eb2170e667e5
+      4528  assets/bin/Data/c8f45209bcca8b14385e7fa436e1046b
+    178988  assets/bin/Data/c927941d913e6bb43962bf6069f4156f
+      5416  assets/bin/Data/ca3b0e3cdc2734744bfa63a4f57348c6
+     17924  assets/bin/Data/cafd18099dfc0114896e0a8b277b81b6
+     19688  assets/bin/Data/cb17a0fc53759c44ebbc019f545d05c8
+     46568  assets/bin/Data/cb30a4d410381a24a864f3c53fcfcfbb
+      5468  assets/bin/Data/cb4f562603b90ad44b9f479b7f889eee
+      4112  assets/bin/Data/ccae56877da8d4025938a248b0e0f8fe
+     18576  assets/bin/Data/ccfce3f3dc9285f438a6da53f12c189b
+      4988  assets/bin/Data/cd052ba968c7b2e439afcace545826f9
+      4988  assets/bin/Data/cd5f571896253804fa9b27f34848bc81
+      4236  assets/bin/Data/ce8bb957aa39a384eb46fd561e66303f
+      5660  assets/bin/Data/ce8d79c79d11b8f9d00076e98d76c639
+      4988  assets/bin/Data/cf0a899494f02734e89ab24298c49b64
+     16776  assets/bin/Data/cf3708ac25367463691e79106902a365
+      4992  assets/bin/Data/d10ffa92afcf70c47a44e3cc83bdde23
+      5232  assets/bin/Data/d156a13b2650fdd4091ec6201210a11c
+      4216  assets/bin/Data/d16b0aad793dafa4fb78adaae796fbfe
+     13408  assets/bin/Data/d16b0aad793dafa4fb78adaae796fbfe.resource
+    703272  assets/bin/Data/d1804bd6e06f8a642b4cfce0f364bc4d
+     13768  assets/bin/Data/d1cf17907700cb647aa3ea423ba38f2e
+      8048  assets/bin/Data/d1d8e559a8b3b4146a6a55e275770bc2
+      7920  assets/bin/Data/d33ff6aa6652d2e44a13f41d0ce773ba
+     91612  assets/bin/Data/d35778c83c33a0a4eb9d364528718694
+      4504  assets/bin/Data/d362836e6197c7149be4673adcd855aa
+      4120  assets/bin/Data/d37b1512245a86f4fa830a2e6488a787
+      4228  assets/bin/Data/d392afb3410862747948811d4b70ba4e
+     25796  assets/bin/Data/d3d235e2039a6f14ba99ab898c070ae6
+      5004  assets/bin/Data/d40be2502a877584f840448e47977a81
+     60512  assets/bin/Data/d4962e7ddf6fba141ab2ad1809611114
+      4992  assets/bin/Data/d5fd1212528037d458ac5028f5e9b227
+   1058372  assets/bin/Data/d62a573c923f5cb47b8ff65261033b90
+     42468  assets/bin/Data/d64a68955a9637b4a9d3b294d3675426
+      4188  assets/bin/Data/d64ef53303f0142faafe48201751751e
+      4992  assets/bin/Data/d66ece8cf08d2cc44a9a3a3148853bbc
+      4624  assets/bin/Data/d697c86e1d55b8945ba94cec37c01081
+      4524  assets/bin/Data/d6c0bc4a212db3e4ab503749c28c5f60
+      4208  assets/bin/Data/d6fad8e44d8100741817291b9ab6f54d
+     22336  assets/bin/Data/d6fad8e44d8100741817291b9ab6f54d.resource
+      4504  assets/bin/Data/d74dc327ca3fad8408eeeaf8ad54a110
+      4988  assets/bin/Data/d77ac55a7c9b98141b4aeea951ea015b
+     91600  assets/bin/Data/d7b04f42353cc8140b5ab1f2c5843fe6
+      8112  assets/bin/Data/d98b78a8f11bf3f4f927b4b7f53d2557
+      4988  assets/bin/Data/da73b59f669875a4fb6a32ae74340b9c
+      5696  assets/bin/Data/db7f2cfbf23d6d54ca4e74a9abd55326
+     25856  assets/bin/Data/dc40e2fb2c6339449aa584e2f3906fd6
+      7516  assets/bin/Data/dc9c9a569333dcc4eb9c2e62797485fa
+     26640  assets/bin/Data/dca26082f9cb439469295791d9f76fe5
+      5000  assets/bin/Data/dcc8a4b36a0ece141996fc9dc583f675
+      4988  assets/bin/Data/dcd0a2b6233130c45940dbe27cdb96ae
+     16684  assets/bin/Data/dd9ed4fe78e2e4773bb2ba6a01d66a77
+     10204  assets/bin/Data/dfdef10a545a0174395b7d52f594758e
+      5640  assets/bin/Data/e077dc203e948b740859c1c0ca8b9691
+     22872  assets/bin/Data/e0ee405659d894133996f7da36069404
+      4204  assets/bin/Data/e1aff378bb8865e4ca81a3912720a97f
+    123872  assets/bin/Data/e1aff378bb8865e4ca81a3912720a97f.resource
+    703268  assets/bin/Data/e1ca30b15cb7a4c4eb1cdf59fdd6569b
+     16416  assets/bin/Data/e1e7d5403211f9346b6e04a9200eb530
+      4120  assets/bin/Data/e241b25c07af04e23ac46a6348c7646e
+      5816  assets/bin/Data/e2da38ead8f8238449c54a1ef49e080f
+      4776  assets/bin/Data/e30ff3588e719f34bbf0c66f22d97487
+      4232  assets/bin/Data/e33421fd571168f44a5b61a33e759750
+     76696  assets/bin/Data/e33ad44248de0ba4aa116739b0237dad
+      4420  assets/bin/Data/e5bdb6135a74b444d8cebd065dbf9d08
+      9168  assets/bin/Data/e6e43e283e056034695a1107f56c85ad
+     73296  assets/bin/Data/e6f643d743d4ba5419b4001e99bc99f9
+    179004  assets/bin/Data/e7c7b39c6f146634083fc929cf72c88b
+     18928  assets/bin/Data/e7ed9cd686a19a148b995253c874148a
+     36068  assets/bin/Data/e8671424a1b18004f801febbcaeb8de9
+      5004  assets/bin/Data/e8b1553c2a4b15f4ea0de1a5fb5301fd
+     24144  assets/bin/Data/e8d3deac892757f4a90f1d38b83d1822
+      4520  assets/bin/Data/e8f5861a7032b2f4394a6b4801cf41d0
+     26068  assets/bin/Data/e94c6484def27a9478687ab6a317dfd2
+      4232  assets/bin/Data/e9cbd2c92fe75144babe7c3229cc5acd
+     11024  assets/bin/Data/edfcf888cd11d9245b91d2883049a57e
+      4988  assets/bin/Data/ee4b932e050f67e40955a32a91f1c419
+      4136  assets/bin/Data/ef7b4e97c58befe4697c8a94f2931de0
+      6512  assets/bin/Data/efbc7fb2513d6744ab1bcfac40f0823d
+     69748  assets/bin/Data/efdc6485da1155442a451e0884a94eab
+      4224  assets/bin/Data/f10773d1f1728db45bc80b3685bb904d
+      4524  assets/bin/Data/f182e2714eb8a714a99ed091081ce16c
+      4236  assets/bin/Data/f29225c4eda3ba840826ade513e85fd6
+      4600  assets/bin/Data/f3ae7ca4a74c1084da3bd6df918cd902
+     30564  assets/bin/Data/f447e2871173bff4282218b351be89c2
+      4216  assets/bin/Data/f5993d9cca0a2804f93ce20e421cbf04
+     16096  assets/bin/Data/f5993d9cca0a2804f93ce20e421cbf04.resource
+   1402360  assets/bin/Data/f6058c49b45c5c2468d4fb2e837f3f09
+      4280  assets/bin/Data/f63c576739a709747a1a571260d4fabd
+    271892  assets/bin/Data/f76ef802b8b940c46a31f9027f2b0158
+      4212  assets/bin/Data/f772a702dcfbfe9478afe01aa9429fbc
+      2816  assets/bin/Data/f772a702dcfbfe9478afe01aa9429fbc.resource
+     91608  assets/bin/Data/f7d5f039a8e7848e889e1546d37dc39e
+     16320  assets/bin/Data/f7e401e140d7c3b4ebdd34660975d694
+    138104  assets/bin/Data/f86f89893f777344eb7fa466bd572515
+      4340  assets/bin/Data/f959c0425bf99324da00f60a63703604
+      7144  assets/bin/Data/fb0862aa1729ed44ebcda485de01683e
+      4204  assets/bin/Data/fbaae4495e6c8447db5199d56a824d41
+     81172  assets/bin/Data/fc8bfc49c8f50a0428caa98e8452c017
+      4988  assets/bin/Data/fcd9f90b625e6824da46a60dc16bbe2c
+     35380  assets/bin/Data/fd1015fb166111342a69b020e3f61117
+      4216  assets/bin/Data/fd92e514f75331e4085d0846a166fef8
+     13472  assets/bin/Data/fd92e514f75331e4085d0846a166fef8.resource
+     64616  assets/bin/Data/fdebbc8b4d76e5e469757a1bf4be3514
+      4228  assets/bin/Data/fe1905319a1f07a4982c157aa91acc6e
+    179008  assets/bin/Data/fe4c564f48d6fdb4ba54a5a716f08adc
+      4212  assets/bin/Data/fe7d483597e1b604a8f6f21f68b9df07
+      7264  assets/bin/Data/fe7d483597e1b604a8f6f21f68b9df07.resource
+      4212  assets/bin/Data/ff163881ff0b5a94e93d787f281814d1
+      2464  assets/bin/Data/ff163881ff0b5a94e93d787f281814d1.resource
+    703272  assets/bin/Data/ff4c7959bcf56de459b639c7cfeb673c
+      6888  assets/bin/Data/ff961df5e2f85274781b8e22bb907a35
+      7256  assets/bin/Data/ffc15be4bded7b34f9f406cde082a4a2
+    320136  assets/bin/Data/globalgamemanagers
+    111800  assets/bin/Data/globalgamemanagers.assets
+      7504  assets/bin/Data/level0
+    479592  assets/bin/Data/level1
+   1048576  assets/bin/Data/level10.split0
+   1048576  assets/bin/Data/level10.split1
+    421508  assets/bin/Data/level10.split2
+    767020  assets/bin/Data/level11
+      6108  assets/bin/Data/level2
+   1048576  assets/bin/Data/level3.split0
+    246616  assets/bin/Data/level3.split1
+   1048576  assets/bin/Data/level4.split0
+   1048576  assets/bin/Data/level4.split1
+   1048576  assets/bin/Data/level4.split2
+    385688  assets/bin/Data/level4.split3
+   1048576  assets/bin/Data/level5.split0
+     43036  assets/bin/Data/level5.split1
+   1048576  assets/bin/Data/level6.split0
+   1048576  assets/bin/Data/level6.split1
+    271020  assets/bin/Data/level6.split2
+    432780  assets/bin/Data/level7
+   1048576  assets/bin/Data/level8.split0
+    992060  assets/bin/Data/level8.split1
+   1048576  assets/bin/Data/level9.split0
+     51972  assets/bin/Data/level9.split1
+   1048576  assets/bin/Data/sharedassets0.assets.split0
+    618264  assets/bin/Data/sharedassets0.assets.split1
+   1048576  assets/bin/Data/sharedassets1.assets.split0
+   1048576  assets/bin/Data/sharedassets1.assets.split1
+   1048576  assets/bin/Data/sharedassets1.assets.split10
+   1048576  assets/bin/Data/sharedassets1.assets.split11
+   1048576  assets/bin/Data/sharedassets1.assets.split12
+   1048576  assets/bin/Data/sharedassets1.assets.split13
+   1048576  assets/bin/Data/sharedassets1.assets.split14
+   1048576  assets/bin/Data/sharedassets1.assets.split15
+   1048576  assets/bin/Data/sharedassets1.assets.split16
+   1048576  assets/bin/Data/sharedassets1.assets.split17
+   1048576  assets/bin/Data/sharedassets1.assets.split18
+   1048576  assets/bin/Data/sharedassets1.assets.split19
+   1048576  assets/bin/Data/sharedassets1.assets.split2
+   1048576  assets/bin/Data/sharedassets1.assets.split20
+   1048576  assets/bin/Data/sharedassets1.assets.split21
+   1048576  assets/bin/Data/sharedassets1.assets.split22
+   1048576  assets/bin/Data/sharedassets1.assets.split23
+   1048576  assets/bin/Data/sharedassets1.assets.split24
+   1048576  assets/bin/Data/sharedassets1.assets.split25
+   1048576  assets/bin/Data/sharedassets1.assets.split26
+   1048576  assets/bin/Data/sharedassets1.assets.split27
+   1048576  assets/bin/Data/sharedassets1.assets.split28
+   1048576  assets/bin/Data/sharedassets1.assets.split29
+   1048576  assets/bin/Data/sharedassets1.assets.split3
+   1048576  assets/bin/Data/sharedassets1.assets.split30
+   1048576  assets/bin/Data/sharedassets1.assets.split31
+   1048576  assets/bin/Data/sharedassets1.assets.split32
+   1048576  assets/bin/Data/sharedassets1.assets.split33
+   1048576  assets/bin/Data/sharedassets1.assets.split34
+   1048576  assets/bin/Data/sharedassets1.assets.split35
+   1048576  assets/bin/Data/sharedassets1.assets.split36
+    205336  assets/bin/Data/sharedassets1.assets.split37
+   1048576  assets/bin/Data/sharedassets1.assets.split4
+   1048576  assets/bin/Data/sharedassets1.assets.split5
+   1048576  assets/bin/Data/sharedassets1.assets.split6
+   1048576  assets/bin/Data/sharedassets1.assets.split7
+   1048576  assets/bin/Data/sharedassets1.assets.split8
+   1048576  assets/bin/Data/sharedassets1.assets.split9
+    855008  assets/bin/Data/sharedassets1.resource
+    524992  assets/bin/Data/sharedassets10.assets
+    410304  assets/bin/Data/sharedassets11.assets
+   1048576  assets/bin/Data/sharedassets2.assets.split0
+   1048576  assets/bin/Data/sharedassets2.assets.split1
+   1048576  assets/bin/Data/sharedassets2.assets.split2
+   1048576  assets/bin/Data/sharedassets2.assets.split3
+    681240  assets/bin/Data/sharedassets2.assets.split4
+   1048576  assets/bin/Data/sharedassets3.assets.split0
+   1048576  assets/bin/Data/sharedassets3.assets.split1
+   1048576  assets/bin/Data/sharedassets3.assets.split10
+     25664  assets/bin/Data/sharedassets3.assets.split11
+   1048576  assets/bin/Data/sharedassets3.assets.split2
+   1048576  assets/bin/Data/sharedassets3.assets.split3
+   1048576  assets/bin/Data/sharedassets3.assets.split4
+   1048576  assets/bin/Data/sharedassets3.assets.split5
+   1048576  assets/bin/Data/sharedassets3.assets.split6
+   1048576  assets/bin/Data/sharedassets3.assets.split7
+   1048576  assets/bin/Data/sharedassets3.assets.split8
+   1048576  assets/bin/Data/sharedassets3.assets.split9
+    435168  assets/bin/Data/sharedassets3.resource
+   1048576  assets/bin/Data/sharedassets4.assets.split0
+   1048576  assets/bin/Data/sharedassets4.assets.split1
+   1048576  assets/bin/Data/sharedassets4.assets.split10
+   1048576  assets/bin/Data/sharedassets4.assets.split11
+   1048576  assets/bin/Data/sharedassets4.assets.split12
+   1048576  assets/bin/Data/sharedassets4.assets.split13
+   1048576  assets/bin/Data/sharedassets4.assets.split14
+   1048576  assets/bin/Data/sharedassets4.assets.split15
+   1048576  assets/bin/Data/sharedassets4.assets.split16
+    412316  assets/bin/Data/sharedassets4.assets.split17
+   1048576  assets/bin/Data/sharedassets4.assets.split2
+   1048576  assets/bin/Data/sharedassets4.assets.split3
+   1048576  assets/bin/Data/sharedassets4.assets.split4
+   1048576  assets/bin/Data/sharedassets4.assets.split5
+   1048576  assets/bin/Data/sharedassets4.assets.split6
+   1048576  assets/bin/Data/sharedassets4.assets.split7
+   1048576  assets/bin/Data/sharedassets4.assets.split8
+   1048576  assets/bin/Data/sharedassets4.assets.split9
+    562464  assets/bin/Data/sharedassets4.resource
+   1048576  assets/bin/Data/sharedassets5.assets.split0
+   1048576  assets/bin/Data/sharedassets5.assets.split1
+   1048576  assets/bin/Data/sharedassets5.assets.split2
+    565932  assets/bin/Data/sharedassets5.assets.split3
+      8320  assets/bin/Data/sharedassets5.resource
+   1045952  assets/bin/Data/sharedassets6.assets
+     56816  assets/bin/Data/sharedassets7.assets
+   1048576  assets/bin/Data/sharedassets8.assets.split0
+    338568  assets/bin/Data/sharedassets8.assets.split1
+   1048576  assets/bin/Data/sharedassets9.assets.split0
+    298376  assets/bin/Data/sharedassets9.assets.split1
+   3605916  assets/bin/Data/unity default resources
+    125652  assets/boing.wav
+   6818296  classes.dex
+       133  jsr305_annotations/Jsr305_annotations.gwt.xml
+  29788392  lib/arm64-v8a/libil2cpp.so
+      6144  lib/arm64-v8a/libmain.so
+  16115520  lib/arm64-v8a/libunity.so
+        82  play-services-ads-base.properties
+        94  play-services-ads-identifier.properties
+        82  play-services-ads-lite.properties
+        72  play-services-ads.properties
+        94  play-services-auth-api-phone.properties
+        84  play-services-auth-base.properties
+        74  play-services-auth.properties
+        74  play-services-base.properties
+        82  play-services-basement.properties
+        76  play-services-drive.properties
+        76  play-services-games.properties
+        74  play-services-gass.properties
+        98  play-services-measurement-base.properties
+       104  play-services-measurement-sdk-api.properties
+        78  play-services-nearby.properties
+        76  play-services-tasks.properties
+       712  res/color/common_google_signin_btn_text_dark.xml
+       712  res/color/common_google_signin_btn_text_light.xml
+       464  res/color/common_google_signin_btn_tint.xml
+       681  res/drawable-hdpi-v4/common_full_open_on_phone.png
+       897  res/drawable-hdpi-v4/common_google_signin_btn_icon_dark_normal_background.9.png
+       683  res/drawable-hdpi-v4/common_google_signin_btn_icon_light_normal_background.9.png
+       960  res/drawable-hdpi-v4/common_google_signin_btn_text_dark_normal_background.9.png
+       694  res/drawable-hdpi-v4/common_google_signin_btn_text_light_normal_background.9.png
+       410  res/drawable-hdpi-v4/googleg_disabled_color_18.png
+       808  res/drawable-hdpi-v4/googleg_standard_color_18.png
+       212  res/drawable-hdpi-v4/notification_bg_low_normal.9.png
+       225  res/drawable-hdpi-v4/notification_bg_low_pressed.9.png
+       212  res/drawable-hdpi-v4/notification_bg_normal.9.png
+       225  res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png
+       517  res/drawable-hdpi-v4/notify_icon_small.png
+       107  res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png
+       610  res/drawable-mdpi-v4/common_google_signin_btn_icon_dark_normal_background.9.png
+       500  res/drawable-mdpi-v4/common_google_signin_btn_icon_light_normal_background.9.png
+       615  res/drawable-mdpi-v4/common_google_signin_btn_text_dark_normal_background.9.png
+       465  res/drawable-mdpi-v4/common_google_signin_btn_text_light_normal_background.9.png
+       281  res/drawable-mdpi-v4/googleg_disabled_color_18.png
+       562  res/drawable-mdpi-v4/googleg_standard_color_18.png
+       215  res/drawable-mdpi-v4/notification_bg_low_normal.9.png
+       223  res/drawable-mdpi-v4/notification_bg_low_pressed.9.png
+       215  res/drawable-mdpi-v4/notification_bg_normal.9.png
+       223  res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png
+       759  res/drawable-mdpi-v4/notify_icon_small.png
+        98  res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png
+     24754  res/drawable-nodpi-v4/ic_launcher.png
+      1180  res/drawable-v21/notification_action_background.xml
+       908  res/drawable-watch-v20/common_google_signin_btn_text_dark_normal.xml
+      1040  res/drawable-watch-v20/common_google_signin_btn_text_disabled.xml
+       872  res/drawable-watch-v20/common_google_signin_btn_text_light_normal.xml
+       489  res/drawable-xhdpi-v4/common_full_open_on_phone.png
+      1032  res/drawable-xhdpi-v4/common_google_signin_btn_icon_dark_normal_background.9.png
+       776  res/drawable-xhdpi-v4/common_google_signin_btn_icon_light_normal_background.9.png
+      1086  res/drawable-xhdpi-v4/common_google_signin_btn_text_dark_normal_background.9.png
+       808  res/drawable-xhdpi-v4/common_google_signin_btn_text_light_normal_background.9.png
+       516  res/drawable-xhdpi-v4/googleg_disabled_color_18.png
+       982  res/drawable-xhdpi-v4/googleg_standard_color_18.png
+       221  res/drawable-xhdpi-v4/notification_bg_low_normal.9.png
+       252  res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png
+       221  res/drawable-xhdpi-v4/notification_bg_normal.9.png
+       247  res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png
+       965  res/drawable-xhdpi-v4/notify_icon_small.png
+       138  res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png
+      1510  res/drawable-xxhdpi-v4/common_google_signin_btn_icon_dark_normal_background.9.png
+      1138  res/drawable-xxhdpi-v4/common_google_signin_btn_icon_light_normal_background.9.png
+      1638  res/drawable-xxhdpi-v4/common_google_signin_btn_text_dark_normal_background.9.png
+      1255  res/drawable-xxhdpi-v4/common_google_signin_btn_text_light_normal_background.9.png
+       727  res/drawable-xxhdpi-v4/googleg_disabled_color_18.png
+      1615  res/drawable-xxhdpi-v4/googleg_standard_color_18.png
+      1325  res/drawable-xxhdpi-v4/notify_icon_small.png
+      1767  res/drawable-xxxhdpi-v4/notify_icon_small.png
+       588  res/drawable/common_google_signin_btn_icon_dark.xml
+       892  res/drawable/common_google_signin_btn_icon_dark_focused.xml
+       548  res/drawable/common_google_signin_btn_icon_dark_normal.xml
+      1132  res/drawable/common_google_signin_btn_icon_disabled.xml
+       588  res/drawable/common_google_signin_btn_icon_light.xml
+       892  res/drawable/common_google_signin_btn_icon_light_focused.xml
+       548  res/drawable/common_google_signin_btn_icon_light_normal.xml
+       588  res/drawable/common_google_signin_btn_text_dark.xml
+       892  res/drawable/common_google_signin_btn_text_dark_focused.xml
+       584  res/drawable/common_google_signin_btn_text_dark_normal.xml
+      1152  res/drawable/common_google_signin_btn_text_disabled.xml
+       588  res/drawable/common_google_signin_btn_text_light.xml
+       892  res/drawable/common_google_signin_btn_text_light_focused.xml
+       584  res/drawable/common_google_signin_btn_text_light_normal.xml
+       532  res/drawable/notification_bg.xml
+       532  res/drawable/notification_bg_low.xml
+       372  res/drawable/notification_icon_background.xml
+       304  res/drawable/notification_tile_bg.xml
+      1767  res/drawable/notify_icon_small.png
+     24754  res/drawable/unity_static_splash.png
+      3012  res/layout-v16/notification_template_custom_big.xml
+      1660  res/layout-v17/browser_actions_context_menu_page.xml
+      1164  res/layout-v17/browser_actions_context_menu_row.xml
+      1156  res/layout-v17/notification_action.xml
+      1332  res/layout-v17/notification_action_tombstone.xml
+      3208  res/layout-v17/notification_template_custom_big.xml
+      1052  res/layout-v21/notification_action.xml
+      1228  res/layout-v21/notification_action_tombstone.xml
+      2456  res/layout-v21/notification_template_custom_big.xml
+       988  res/layout-v21/notification_template_icon_group.xml
+      1576  res/layout/browser_actions_context_menu_page.xml
+      1032  res/layout/browser_actions_context_menu_row.xml
+      1092  res/layout/notification_action.xml
+      1268  res/layout/notification_action_tombstone.xml
+       392  res/layout/notification_template_icon_group.xml
+       440  res/layout/notification_template_part_chronometer.xml
+       440  res/layout/notification_template_part_time.xml
+      5666  res/mipmap-hdpi-v4/app_icon.png
+      5666  res/mipmap-hdpi-v4/app_icon_round.png
+      2100  res/mipmap-ldpi-v4/app_icon.png
+      2100  res/mipmap-ldpi-v4/app_icon_round.png
+      3183  res/mipmap-mdpi-v4/app_icon.png
+      3183  res/mipmap-mdpi-v4/app_icon_round.png
+      8943  res/mipmap-xhdpi-v4/app_icon.png
+      8943  res/mipmap-xhdpi-v4/app_icon_round.png
+     16096  res/mipmap-xxhdpi-v4/app_icon.png
+     16096  res/mipmap-xxhdpi-v4/app_icon_round.png
+     24754  res/mipmap-xxxhdpi-v4/app_icon.png
+     24754  res/mipmap-xxxhdpi-v4/app_icon_round.png
+     12537  res/raw/boing.mp3
+    201720  resources.arsc
+
+================================================================
+7. PANDUAN EDIT + TANDA TANGAN ULANG
+================================================================
+
+Bagian yang bisa diedit:
+- Icon/splash      : res/mipmap-*/app_icon.png
+- Mesh kendaraan   : assets/bin/Data/sharedassets1.assets
+                     (truk packcntr kamu ada di sini)
+- Logo + lobby     : assets/bin/Data/sharedassets0.assets
+- Nama game        : resources.arsc + globalgamemanagers
+- Level/scene      : level0-level11 + sharedassets2-11
+
+Sesudah edit, APK WAJIB:
+1. Di-zipalign ulang.
+2. Ditandatangani ulang pakai apksigner resmi,
+   skema v1 + v2 + v3 semuanya aktif.
+   (V3 kemarin gagal instal karena v1-nya mati padahal
+   minSdk 16 — jangan diulang ya sayang.)
+3. Uninstall versi lama dulu sebelum install hasil edit,
+   karena tanda tangannya beda.
+
+================================================================
+SELESAI — Truk Simulator Exte Gank, created by Fan projects
+================================================================

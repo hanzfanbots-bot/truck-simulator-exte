@@ -1,0 +1,170 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Cloud-saved private garage profile and truck configuration for an authenticated player. Contains no PII such as email.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "authType": {
+          "type": "string",
+          "enum": ["google", "guest"]
+        },
+        "money": {
+          "type": "number"
+        },
+        "totalDistanceKm": {
+          "type": "number"
+        },
+        "teloletCount": {
+          "type": "number"
+        },
+        "olengBonusCount": {
+          "type": "number"
+        },
+        "selectedRoute": {
+          "type": "string",
+          "enum": ["pantura", "tol", "kota_malam", "pegunungan"]
+        },
+        "livery": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "chassis": {
+          "type": "string",
+          "enum": ["bak_terpal", "box_kargo", "sdd_jumbo"]
+        },
+        "frontBumper": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "rearBumper": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "strobo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "velg": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "telolet": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "playerName",
+        "authType",
+        "money",
+        "totalDistanceKm",
+        "teloletCount",
+        "olengBonusCount",
+        "selectedRoute",
+        "livery",
+        "chassis",
+        "frontBumper",
+        "rearBumper",
+        "strobo",
+        "velg",
+        "telolet",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DriverBoardEntry": {
+      "title": "DriverBoardEntry",
+      "description": "Public non-PII driver distance and telolet ranking card shown in the multiplayer convoy lobby.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "authType": {
+          "type": "string",
+          "enum": ["google", "guest"]
+        },
+        "livery": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "chassis": {
+          "type": "string",
+          "enum": ["bak_terpal", "box_kargo", "sdd_jumbo"]
+        },
+        "totalDistanceKm": {
+          "type": "number"
+        },
+        "teloletCount": {
+          "type": "number"
+        },
+        "olengBonusCount": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "playerName",
+        "authType",
+        "livery",
+        "chassis",
+        "totalDistanceKm",
+        "teloletCount",
+        "olengBonusCount",
+        "isPublic",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Private owner-only garage save and truck modification profile (no PII)."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/DriverBoardEntry" },
+      "description": "Public non-PII convoy driver stats card readable when isPublic is true."
+    }
+  }
+}

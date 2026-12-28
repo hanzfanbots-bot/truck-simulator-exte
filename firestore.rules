@@ -1,0 +1,191 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // === Global Hardened Primitives ===
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidAuthType(val) {
+      return val is string && (val == 'google' || val == 'guest');
+    }
+
+    function isValidRoute(val) {
+      return val is string && (
+        val == 'pantura' ||
+        val == 'tol' ||
+        val == 'kota_malam' ||
+        val == 'pegunungan'
+      );
+    }
+
+    function isValidChassis(val) {
+      return val is string && (
+        val == 'bak_terpal' ||
+        val == 'box_kargo' ||
+        val == 'sdd_jumbo'
+      );
+    }
+
+    function isValidPartId(val) {
+      return val is string && val.size() >= 1 && val.size() <= 32 && val.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // === Entity Validation Blueprints (called on BOTH create & update) ===
+    function isValidPlayerProfile(data, userId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.playerName is string
+        && data.playerName.size() >= 1
+        && data.playerName.size() <= 32
+        && isValidAuthType(data.authType)
+        && data.money is number
+        && data.money >= 0
+        && data.money <= 100000000
+        && data.totalDistanceKm is number
+        && data.totalDistanceKm >= 0
+        && data.totalDistanceKm <= 1000000
+        && data.teloletCount is number
+        && data.teloletCount >= 0
+        && data.teloletCount <= 1000000
+        && data.olengBonusCount is number
+        && data.olengBonusCount >= 0
+        && data.olengBonusCount <= 1000000
+        && isValidRoute(data.selectedRoute)
+        && isValidPartId(data.livery)
+        && isValidChassis(data.chassis)
+        && isValidPartId(data.frontBumper)
+        && isValidPartId(data.rearBumper)
+        && isValidPartId(data.strobo)
+        && isValidPartId(data.velg)
+        && isValidPartId(data.telolet)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDriverBoardEntry(data, userId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.playerName is string
+        && data.playerName.size() >= 1
+        && data.playerName.size() <= 32
+        && isValidAuthType(data.authType)
+        && isValidPartId(data.livery)
+        && isValidChassis(data.chassis)
+        && data.totalDistanceKm is number
+        && data.totalDistanceKm >= 0
+        && data.totalDistanceKm <= 1000000
+        && data.teloletCount is number
+        && data.teloletCount >= 0
+        && data.teloletCount <= 1000000
+        && data.olengBonusCount is number
+        && data.olengBonusCount >= 0
+        && data.olengBonusCount <= 1000000
+        && data.isPublic is bool
+        && data.updatedAt is timestamp;
+    }
+
+    // === /players/{userId} — Private Owner-Only Cloud Garage Save (Zero PII) ===
+    match /players/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidPlayerProfile(incoming(), userId)
+        && incoming().keys().hasAll([
+          'ownerId', 'playerName', 'authType', 'money',
+          'totalDistanceKm', 'teloletCount', 'olengBonusCount',
+          'selectedRoute', 'livery', 'chassis', 'frontBumper',
+          'rearBumper', 'strobo', 'velg', 'telolet',
+          'createdAt', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'ownerId', 'playerName', 'authType', 'money',
+          'totalDistanceKm', 'teloletCount', 'olengBonusCount',
+          'selectedRoute', 'livery', 'chassis', 'frontBumper',
+          'rearBumper', 'strobo', 'velg', 'telolet',
+          'createdAt', 'updatedAt'
+        ])
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidPlayerProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'playerName', 'authType', 'money',
+          'totalDistanceKm', 'teloletCount', 'olengBonusCount',
+          'selectedRoute', 'livery', 'chassis', 'frontBumper',
+          'rearBumper', 'strobo', 'velg', 'telolet',
+          'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+    }
+
+    // === /leaderboard/{userId} — Public Non-PII Convoy Driver Ranking ===
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId) && (existing().isPublic == true || isOwner(userId));
+      allow list: if existing().isPublic == true;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidDriverBoardEntry(incoming(), userId)
+        && incoming().keys().hasAll([
+          'ownerId', 'playerName', 'authType', 'livery', 'chassis',
+          'totalDistanceKm', 'teloletCount', 'olengBonusCount',
+          'isPublic', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'ownerId', 'playerName', 'authType', 'livery', 'chassis',
+          'totalDistanceKm', 'teloletCount', 'olengBonusCount',
+          'isPublic', 'updatedAt'
+        ])
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidDriverBoardEntry(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'playerName', 'authType', 'livery', 'chassis',
+          'totalDistanceKm', 'teloletCount', 'olengBonusCount',
+          'isPublic', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+    }
+  }
+}
